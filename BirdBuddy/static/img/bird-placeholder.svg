@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" role="img" aria-label="Bird illustration placeholder">
+  <rect width="160" height="120" rx="16" fill="#eaf1eb"/>
+  <path d="M116 32c-22 1-37 11-48 23L46 45l15 21c-12 4-24 12-29 26 16-4 29-3 39 2-5 14-18 24-32 28 19 7 43 5 60-8 20-15 31-43 29-69-1-9-3-17-8-25Z" fill="#2f6f5e" opacity=".85"/>
+  <circle cx="105" cy="48" r="3" fill="#eaf1eb"/>
+  <path d="M116 32l13-7" stroke="#2f6f5e" stroke-width="3" stroke-linecap="round"/>
+</svg>

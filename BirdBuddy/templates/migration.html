@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Bird Migration{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <p class="eyebrow">Seasonal journeys</p>
+    <h1>Bird Migration</h1>
+  </div>
+  <span class="badge badge--accent">{{ routes|length }} routes</span>
+</div>
+
+<div class="notice-banner notice-banner--info">
+  <strong>Educational seasonal guide — not live radar</strong>
+  <span>Entries marked <span class="verified-badge">Verified general</span> describe well-established seasonal migration patterns. Entries marked <span class="sample-badge">Illustrative sample</span> are simplified examples. BirdBuddy does <strong>not</strong> claim real-time migration tracking or live alerts.</span>
+</div>
+
+<nav class="season-tabs" aria-label="Filter migration season">
+  {% for s in ('All', 'Spring', 'Summer', 'Autumn', 'Winter') %}
+    <a class="btn btn--compact {% if season == s %}btn--primary{% else %}btn--secondary{% endif %}"
+       href="{{ url_for('views.migration', season=s) }}">{{ s }}</a>
+  {% endfor %}
+</nav>
+
+{% if routes %}
+  <div class="route-grid">
+    {% for r in routes %}
+      <article class="card route-card">
+        <div class="route-card__head">
+          <div>
+            <h3>
+              {% if r.bird_id %}
+                <a href="{{ url_for('views.bird_detail', bird_id=r.bird_id) }}">{{ r.species_name }}</a>
+              {% else %}
+                {{ r.species_name }}
+              {% endif %}
+            </h3>
+            <p class="muted-italic">{{ r.scientific_name }}</p>
+          </div>
+          <span class="badge badge--soft">{{ r.season }}</span>
+        </div>
+
+        <div>
+          {% if r.data_status == 'verified_general' %}
+            <span class="verified-badge">Verified general pattern</span>
+          {% else %}
+            <span class="sample-badge">Illustrative sample</span>
+          {% endif %}
+        </div>
+
+        <div class="route-card__path">
+          <span>{{ r.origin_region }}</span>
+          <span aria-hidden="true">→</span>
+          <span>{{ r.destination }}</span>
+        </div>
+
+        <div class="route-card__meta">
+          <span><strong>Flyway:</strong> {{ r.flyway }}</span>
+          <span><strong>Typical window:</strong> {{ r.timing_window }}</span>
+          {% if r.distance_note %}<span><strong>Range:</strong> {{ r.distance_note }}</span>{% endif %}
+        </div>
+        {% if r.education_note %}
+          <p style="font-size:0.88rem;line-height:1.45;margin:0">{{ r.education_note }}</p>
+        {% endif %}
+      </article>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="empty-state card">
+    <span class="empty-state__emoji" aria-hidden="true">🧭</span>
+    <h3>No routes for {{ season }}</h3>
+    <a class="btn btn--secondary" href="{{ url_for('views.migration') }}">Show all seasons</a>
+  </div>
+{% endif %}
+{% endblock %}

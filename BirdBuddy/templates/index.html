@@ -1,0 +1,243 @@
+{% extends "base.html" %}
+{% from "_macros.html" import sighting_card, bird_image %}
+{% block title %}Home{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/landing.css') }}">
+{% endblock %}
+
+{% block content %}
+{# ------------------------------------------------------------ Landing hero #}
+<section class="landing-hero" aria-labelledby="landing-heading">
+  <div class="landing-hero__inner">
+    <div class="landing-hero__copy">
+      <p class="landing-hero__eyebrow">
+        <svg class="icon"><use href="#i-sparkle"></use></svg>
+        Discover · Identify · Explore
+      </p>
+      <h1 id="landing-heading">Your backyard, <em>full of stories.</em></h1>
+      <p>Meet the birds that visit your garden, identify them in seconds, and keep a beautiful photo logbook of every feathered visitor — right from your phone, even offline.</p>
+      <div class="landing-hero__actions">
+        <a class="btn btn--primary" href="#identify">
+          <svg class="icon"><use href="#i-sparkle"></use></svg> Identify a bird
+        </a>
+        <a class="btn btn--ghost" href="{{ url_for('views.guide') }}">
+          <svg class="icon"><use href="#i-book"></use></svg> Explore field guide
+        </a>
+        <a class="btn btn--ghost" href="{{ url_for('views.new_sighting') }}">
+          <svg class="icon"><use href="#i-plus"></use></svg> Log a sighting
+        </a>
+      </div>
+      <nav class="landing-hero__links" aria-label="Homepage sections">
+        <a href="#introduction">Introduction</a>
+        <a href="#features">Features</a>
+        <a href="#identify">AI identification</a>
+        <a href="#logbook">Your logbook</a>
+      </nav>
+    </div>
+
+    <div class="landing-hero__gallery" aria-label="Featured bird imagery">
+      {% for item in highlights %}
+        <a class="photo-frame" href="{{ item.url }}" aria-label="{{ item.caption }} — {{ item.tag }}">
+          <span class="photo-frame__tag">{{ item.tag }}</span>
+          <img class="photo-frame__img" src="{{ item.src }}" alt="{{ item.alt }}" loading="{{ 'eager' if loop.first else 'lazy' }}" decoding="async">
+          <span class="photo-frame__caption">
+            <strong>{{ item.caption }}</strong>
+            <small>{{ item.subtitle }}</small>
+          </span>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{# ----------------------------------------------------------- Introduction #}
+<section class="section landing-intro" id="introduction" aria-labelledby="intro-heading">
+  <div class="landing-intro__grid">
+    <div class="landing-intro__copy">
+      <p class="eyebrow">Welcome to BirdBuddy</p>
+      <h2 id="intro-heading">Slow down and notice the wild things right outside.</h2>
+      <p>A quiet moment at the feeder can turn into a life list. BirdBuddy pairs an illustrated field guide with a fast, private identification shortcut and a personal logbook designed for one-handed use outdoors.</p>
+      <ul class="intro-list">
+        <li><svg class="icon"><use href="#i-check"></use></svg><span><strong>12 backyard species</strong> with field marks, habitat, diet, and calls.</span></li>
+        <li><svg class="icon"><use href="#i-check"></use></svg><span><strong>Instant clues-based matching</strong> that runs locally — no account, no cloud.</span></li>
+        <li><svg class="icon"><use href="#i-check"></use></svg><span><strong>Installable on Android</strong> so your guide works even without a signal.</span></li>
+      </ul>
+      <a class="btn btn--secondary" href="{{ url_for('views.guide') }}">
+        Browse the field guide <svg class="icon"><use href="#i-chevron"></use></svg>
+      </a>
+    </div>
+    <div class="intro-portraits" aria-label="Bird guide portraits">
+      {% for bird in (featured,) if featured %}
+        <a class="photo-frame" href="{{ url_for('views.bird_detail', bird_id=bird.id) }}">
+          <span class="photo-frame__tag">Bird of the day</span>
+          <img class="photo-frame__img" src="{{ bird.photo_path or url_for('static', filename='img/bird-placeholder.svg') }}" alt="{{ bird.common_name }}" loading="lazy" decoding="async">
+          <span class="photo-frame__caption">
+            <strong>{{ bird.common_name }}</strong>
+            <small>{{ bird.scientific_name }}</small>
+          </span>
+        </a>
+      {% endfor %}
+      {% for highlight in highlights[:3] %}
+        <a class="photo-frame" href="{{ highlight.url }}">
+          <img class="photo-frame__img" src="{{ highlight.src }}" alt="{{ highlight.alt }}" loading="lazy" decoding="async">
+          <span class="photo-frame__caption">
+            <strong>{{ highlight.caption }}</strong>
+            <small>{{ highlight.subtitle }}</small>
+          </span>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{# ------------------------------------------------ AI identification shortcut #}
+{% include "_identify.html" with context %}
+
+{# ------------------------------------------------------ Feature highlights #}
+<section class="section" id="features" aria-labelledby="features-heading">
+  <div class="section__head">
+    <h2 id="features-heading" class="section__title">Made for every backyard birder</h2>
+    <span class="section__hint">Simple, private, and offline-ready</span>
+  </div>
+  <div class="feature-grid">
+    <a class="feature-card card--interactive" href="{{ url_for('views.guide') }}">
+      <span class="feature-card__icon"><svg class="icon"><use href="#i-book"></use></svg></span>
+      <h3>Field guide</h3>
+      <p>12 illustrated species profiles with scientific names, habitat, diet, and quick facts.</p>
+      <span class="feature-card__link">Open guide <svg class="icon"><use href="#i-chevron"></use></svg></span>
+    </a>
+    <a class="feature-card card--interactive" href="{{ url_for('views.sightings') }}">
+      <span class="feature-card__icon"><svg class="icon"><use href="#i-camera"></use></svg></span>
+      <h3>Photo logbook</h3>
+      <p>Record sightings with dates, counts, notes, and photographs — searchable anytime.</p>
+      <span class="feature-card__link">View logbook <svg class="icon"><use href="#i-chevron"></use></svg></span>
+    </a>
+    <a class="feature-card card--interactive" href="#identify">
+      <span class="feature-card__icon"><svg class="icon"><use href="#i-sparkle"></use></svg></span>
+      <h3>Smart identification</h3>
+      <p>Turn color, size, and field marks into a ranked list of likely birds in seconds.</p>
+      <span class="feature-card__link">Try the matcher <svg class="icon"><use href="#i-chevron"></use></svg></span>
+    </a>
+    <a class="feature-card card--interactive" href="{{ url_for('views.settings') }}#install-card">
+      <span class="feature-card__icon"><svg class="icon"><use href="#i-phone"></use></svg></span>
+      <h3>Install on Android</h3>
+      <p>Add BirdBuddy to your home screen for a full-screen app that works offline.</p>
+      <span class="feature-card__link">Install guide <svg class="icon"><use href="#i-chevron"></use></svg></span>
+    </a>
+  </div>
+</section>
+
+{# ------------------------------------------------------- Quick navigation #}
+<nav class="landing-nav" aria-label="Quick navigation">
+  <a class="landing-nav__item" href="{{ url_for('views.new_sighting') }}"><svg class="icon"><use href="#i-plus"></use></svg> Log a sighting</a>
+  <a class="landing-nav__item" href="{{ url_for('views.sightings') }}"><svg class="icon"><use href="#i-binoculars"></use></svg> Browse logbook</a>
+  <a class="landing-nav__item" href="{{ url_for('views.favorites') }}"><svg class="icon"><use href="#i-heart"></use></svg> My favorites</a>
+  <a class="landing-nav__item" href="{{ url_for('views.settings') }}"><svg class="icon"><use href="#i-settings"></use></svg> Settings &amp; install</a>
+</nav>
+
+<div class="dashboard-divider" id="logbook">Your logbook at a glance</div>
+
+{# ------------------------------------------------------------- Dashboard #}
+<section class="section" aria-labelledby="stats-heading">
+  <div class="section__head">
+    <h2 id="stats-heading" class="section__title">At a glance</h2>
+    <a class="section__link" href="{{ url_for('views.dashboard_page') }}">Full dashboard <svg class="icon"><use href="#i-chevron"></use></svg></a>
+  </div>
+  <div class="stats-grid">
+    <div class="stat-card stat-card--accent">
+      <span class="stat-card__value">{{ stats.total_sightings }}</span>
+      <span class="stat-card__label">Sightings</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-card__value">{{ stats.species_seen }}</span>
+      <span class="stat-card__label">Species seen</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-card__value">{{ stats.this_week }}</span>
+      <span class="stat-card__label">This week</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-card__value">{{ stats.favorites }}</span>
+      <span class="stat-card__label">Favorites</span>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="week-heading">
+  <div class="section__head">
+    <h2 id="week-heading" class="section__title">Last 7 days</h2>
+    <span class="section__hint">{{ stats.total_birds }} birds recorded overall</span>
+  </div>
+  <div class="card chart-card">
+    <div class="bar-chart" role="img" aria-label="Sightings per day for the last seven days">
+      {% for day in stats.weekly %}
+        <div class="bar-chart__col">
+          <span class="bar-chart__count">{{ day.count or '' }}</span>
+          <div class="bar-chart__track">
+            <div class="bar-chart__bar{% if day.count %} has-value{% endif %}"
+                 style="height: {{ (day.count / peak * 100)|round|int if day.count else 4 }}%"></div>
+          </div>
+          <span class="bar-chart__label">{{ day.label }}</span>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="recent-heading">
+  <div class="section__head">
+    <h2 id="recent-heading" class="section__title">Recent sightings</h2>
+    <a class="section__link" href="{{ url_for('views.sightings') }}">View all <svg class="icon"><use href="#i-chevron"></use></svg></a>
+  </div>
+  {% if recent %}
+    <div class="stack">{% for s in recent %}{{ sighting_card(s) }}{% endfor %}</div>
+  {% else %}
+    <div class="empty-state card">
+      <span class="empty-state__emoji" aria-hidden="true">🔭</span>
+      <h3>No sightings yet</h3>
+      <p>Step outside and log your first bird to start your logbook.</p>
+      <a class="btn btn--primary" href="{{ url_for('views.new_sighting') }}">Log a sighting</a>
+    </div>
+  {% endif %}
+</section>
+
+{% if featured %}
+<section class="section" aria-labelledby="featured-heading">
+  <h2 id="featured-heading" class="section__title">Bird of the day</h2>
+  <article class="card featured-bird card--interactive" style="--bird-accent: {{ featured.color_hex }}">
+    <a class="featured-bird__art" href="{{ url_for('views.bird_detail', bird_id=featured.id) }}" aria-label="View {{ featured.common_name }}">
+      {{ bird_image(featured) }}
+    </a>
+    <div class="featured-bird__body">
+      <p class="eyebrow">{{ featured.family }}</p>
+      <h3><a href="{{ url_for('views.bird_detail', bird_id=featured.id) }}">{{ featured.common_name }}</a></h3>
+      <p class="muted-italic">{{ featured.scientific_name }}</p>
+      <p>{{ featured.description|truncate(160) }}</p>
+      <a class="text-link" href="{{ url_for('views.new_sighting', bird_id=featured.id, name=featured.common_name) }}">
+        Seen one? Log it <svg class="icon"><use href="#i-chevron"></use></svg>
+      </a>
+    </div>
+  </article>
+</section>
+{% endif %}
+
+{% if stats.top_species %}
+<section class="section" aria-labelledby="top-heading">
+  <h2 id="top-heading" class="section__title">Most spotted</h2>
+  <div class="card top-list">
+    {% for item in stats.top_species %}
+      <div class="top-list__row">
+        <span class="top-list__rank">{{ loop.index }}</span>
+        <span class="top-list__name">{{ item.common_name }}</span>
+        <span class="badge badge--soft">{{ item.visit_count }} visits</span>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/identify.js') }}" defer></script>
+{% endblock %}

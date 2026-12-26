@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Identify{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/landing.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <p class="eyebrow">AI bird identification</p>
+    <h1>Identify a bird</h1>
+  </div>
+  <a class="btn btn--secondary btn--compact" href="{{ url_for('views.new_sighting') }}">
+    <svg class="icon"><use href="#i-plus"></use></svg> Log sighting
+  </a>
+</div>
+
+{% include "_identify.html" with context %}
+{% include "_identify_history.html" with context %}
+
+<section class="section" aria-labelledby="id-tips-heading">
+  <h2 id="id-tips-heading" class="section__title">Tips for a sharper match</h2>
+  <div class="card settings-group">
+    <div class="settings-row">
+      <div>
+        <strong>Note the field marks</strong>
+        <p class="muted">Crests, wing bars, eyebrow stripes, and tail shape narrow the list quickly.</p>
+      </div>
+      <svg class="icon" aria-hidden="true"><use href="#i-feather"></use></svg>
+    </div>
+    <div class="settings-row">
+      <div>
+        <strong>Watch the behavior</strong>
+        <p class="muted">Hovering at flowers, drumming on trunks, or hopping on the lawn are strong clues.</p>
+      </div>
+      <svg class="icon" aria-hidden="true"><use href="#i-binoculars"></use></svg>
+    </div>
+    <div class="settings-row">
+      <div>
+        <strong>Compare with the guide</strong>
+        <p class="muted">Browse all 12 species profiles to double-check plumage and habitat.</p>
+      </div>
+      <a class="btn btn--secondary btn--compact" href="{{ url_for('views.guide') }}">Open guide</a>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/identify.js') }}" defer></script>
+{% endblock %}

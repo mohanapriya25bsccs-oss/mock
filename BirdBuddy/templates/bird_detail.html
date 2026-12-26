@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% from "_macros.html" import sighting_card, bird_image %}
+{% block title %}{{ bird.common_name }}{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <a class="back-link" href="{{ url_for('views.guide') }}">
+    <svg class="icon"><use href="#i-arrow-left"></use></svg> Back to guide
+  </a>
+</div>
+
+<article class="card detail-hero" style="--bird-accent: {{ bird.color_hex }}">
+  <div class="detail-hero__art">{{ bird_image(bird, alt=bird.common_name ~ ' portrait') }}</div>
+  <div class="detail-hero__body">
+    <p class="eyebrow">{{ bird.family }}</p>
+    <h1>{{ bird.common_name }}</h1>
+    <p class="muted-italic">{{ bird.scientific_name }}</p>
+    <div class="detail-hero__badges">
+      {% if bird.size_cm %}<span class="badge badge--soft">{{ bird.size_cm }} cm · {{ bird.size_category|capitalize }}</span>{% endif %}
+      <span class="badge badge--soft">{{ bird.conservation_status }}</span>
+      {% if bird.is_sample_data %}<span class="sample-badge">Sample record</span>{% endif %}
+      {% if bird.sighting_count %}<span class="badge badge--accent">{{ bird.sighting_count }} logged</span>{% endif %}
+    </div>
+    <div class="action-row action-row--inline">
+      <button class="btn btn--secondary btn--compact{% if bird.is_favorite %} is-favorite{% endif %}"
+              type="button" data-favorite-id="{{ bird.id }}"
+              aria-pressed="{{ 'true' if bird.is_favorite else 'false' }}">
+        <svg class="icon"><use href="#i-heart"></use></svg>
+        <span>{{ 'Favorited' if bird.is_favorite else 'Favorite' }}</span>
+      </button>
+      <a class="btn btn--primary btn--compact" href="{{ url_for('views.new_sighting', bird_id=bird.id, name=bird.common_name) }}">
+        <svg class="icon"><use href="#i-plus"></use></svg> Log sighting
+      </a>
+    </div>
+  </div>
+</article>
+
+<section class="section" aria-labelledby="about-heading">
+  <h2 id="about-heading" class="section__title">About this bird</h2>
+  <div class="card notes-card">{{ bird.description }}</div>
+</section>
+
+<section class="section" aria-labelledby="traits-heading">
+  <h2 id="traits-heading" class="section__title">Scientific profile &amp; ecology</h2>
+  <div class="detail-rich-grid">
+    <div class="card"><h3>Habitat</h3><p>{{ bird.habitat or 'Various habitats' }}</p></div>
+    <div class="card"><h3>Diet</h3><p>{{ bird.diet or 'Mixed diet' }}</p></div>
+    <div class="card"><h3>Physical characteristics</h3><p>{{ bird.characteristics or bird.description }}</p></div>
+    <div class="card"><h3>Geographic distribution</h3><p>{{ bird.distribution or bird.region or 'Varies by population' }}</p></div>
+    <div class="card"><h3>Conservation status</h3><p>{{ bird.conservation_status }} · Family: {{ bird.family }}</p></div>
+    <div class="card"><h3>Migration</h3><p>{{ bird.migration_note or 'See the Migration page for seasonal notes.' }}</p></div>
+  </div>
+</section>
+
+{% if bird.interesting_facts %}
+<section class="section" aria-labelledby="facts-heading">
+  <h2 id="facts-heading" class="section__title">Interesting facts</h2>
+  <div class="card notes-card">{{ bird.interesting_facts }}</div>
+</section>
+{% endif %}
+
+<section class="section" aria-labelledby="assistant-heading">
+  <div class="card assistant-card">
+    <div>
+      <p class="eyebrow"><svg class="icon"><use href="#i-sparkle"></use></svg> AI Bird Information Assistant</p>
+      <h2 id="assistant-heading">Ask about {{ bird.common_name }}</h2>
+      <p class="muted">
+        {% if ai_info and ai_info.configured %}
+          Powered by backend {{ ai_info.provider }} AI grounded in this bird record.
+        {% else %}
+          Uses BirdBuddy's local verified field-guide record because no AI API key is configured. Uncertainty is clearly noted.
+        {% endif %}
+      </p>
+    </div>
+    <div class="assistant-prompts">
+      <button type="button" data-detail-assistant-q="What does it eat and where does it live?">Diet &amp; habitat</button>
+      <button type="button" data-detail-assistant-q="Does it migrate and when?">Migration</button>
+      <button type="button" data-detail-assistant-q="What is its conservation status?">Conservation</button>
+      <button type="button" data-detail-assistant-q="How can I recognize its key field marks?">Characteristics</button>
+    </div>
+    <form class="assistant-form" id="bird-assistant-form" data-bird-id="{{ bird.id }}">
+      <input type="text" id="bird-assistant-input" maxlength="500" placeholder="Ask about behavior, habitat, diet, migration…" required>
+      <button type="submit" class="btn btn--primary btn--compact">Ask</button>
+    </form>
+    <div id="bird-assistant-answer" class="assistant-answer" hidden></div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="bird-sightings-heading">
+  <div class="section__head">
+    <h2 id="bird-sightings-heading" class="section__title">Your sightings</h2>
+    <span class="section__hint">{{ bird.sighting_count }} total</span>
+  </div>
+  {% if sightings %}
+    <div class="stack">{% for s in sightings %}{{ sighting_card(s) }}{% endfor %}</div>
+  {% else %}
+    <div class="empty-state card">
+      <span class="empty-state__emoji" aria-hidden="true">🔭</span>
+      <h3>Not spotted yet</h3>
+      <p>Log your first {{ bird.common_name }} sighting to build its history here.</p>
+      <a class="btn btn--primary" href="{{ url_for('views.new_sighting', bird_id=bird.id, name=bird.common_name) }}">Log a sighting</a>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/guide.js') }}" defer></script>
+{% endblock %}

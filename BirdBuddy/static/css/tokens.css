@@ -1,0 +1,85 @@
+/* Design tokens and theme variants — forest green, cream, and earthy tones */
+:root {
+  color-scheme: light;
+
+  /* Nature-inspired surfaces */
+  --color-bg: #f7f4ec;             /* warm cream canvas */
+  --color-bg-deep: #ebe6d8;        /* parchment */
+  --color-surface: #fffdf8;        /* soft white cards */
+  --color-surface-2: #f0ece0;      /* oatmeal */
+  --color-text: #1c2e26;           /* deep forest ink */
+  --color-muted: #63746a;          /* sage grey */
+  --color-border: #e2dccd;         /* sandstone border */
+  --color-accent: #2f6f5e;         /* forest green */
+  --color-accent-hover: #235648;
+  --color-accent-soft: #e0eee5;    /* pale sage */
+  --color-on-accent: #fffdf8;
+  --color-clay: #b56545;           /* terracotta */
+  --color-clay-soft: #f6e6dc;
+  --color-gold: #c99a3e;           /* warm honey */
+  --color-gold-soft: #f8efd9;
+  --color-danger: #b6413c;
+  --color-danger-soft: #fbeae8;
+  --color-info: #336b96;
+  --color-info-soft: #e3eff8;
+  --color-overlay: rgba(18, 34, 27, 0.45);
+  --color-shadow: 0 4px 18px rgba(33, 51, 39, 0.06), 0 1px 2px rgba(33, 51, 39, 0.04);
+  --color-shadow-lg: 0 14px 34px rgba(25, 46, 35, 0.13), 0 2px 6px rgba(25, 46, 35, 0.05);
+
+  /* Typography — editorial display + clean readable UI */
+  --font-display: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, serif;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.4rem;
+  --text-2xl: 1.95rem;
+  --text-3xl: 2.4rem;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+
+  --radius-sm: 0.65rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.4rem;
+  --radius-pill: 999px;
+
+  --header-height: 3.75rem;
+  --nav-height: 4.25rem;
+  --container-max: 62rem;
+  --transition: 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-bg: #121c18;
+  --color-bg-deep: #0d1512;
+  --color-surface: #1c2a24;
+  --color-surface-2: #273831;
+  --color-text: #eef3ea;
+  --color-muted: #a4b6a9;
+  --color-border: #34473e;
+  --color-accent: #7bc7a6;
+  --color-accent-hover: #96d7ba;
+  --color-accent-soft: #244237;
+  --color-on-accent: #0d1b15;
+  --color-clay: #e09b77;
+  --color-clay-soft: #3c2a23;
+  --color-gold: #e7bd6c;
+  --color-gold-soft: #3a3220;
+  --color-danger: #f08b85;
+  --color-danger-soft: #3f2422;
+  --color-info: #82bde5;
+  --color-info-soft: #213645;
+  --color-overlay: rgba(0, 0, 0, 0.6);
+  --color-shadow: 0 4px 18px rgba(0, 0, 0, 0.28);
+  --color-shadow-lg: 0 14px 34px rgba(0, 0, 0, 0.42);
+}

@@ -1,0 +1,82 @@
+{%- set splash_id = splash_id or 'app-splash' -%}
+{%- set splash_target = splash_target or '/' -%}
+{%- set splash_redirect = splash_redirect|default(false) -%}
+{%- set splash_label = splash_label or 'Skip intro' -%}
+<section class="splash-screen" id="{{ splash_id }}"
+         data-splash-target="{{ splash_target }}"
+         data-splash-redirect="{{ 'true' if splash_redirect else 'false' }}"
+         aria-label="{{ app_name }} splash screen">
+  <div class="splash-screen__backdrop" aria-hidden="true">
+    <span class="splash-orb splash-orb--1"></span>
+    <span class="splash-orb splash-orb--2"></span>
+    <span class="splash-orb splash-orb--3"></span>
+    <span class="splash-orb splash-orb--4"></span>
+    <svg class="splash-leaf splash-leaf--left" viewBox="0 0 120 120" fill="none">
+      <path d="M10 110 C25 70 60 35 110 20" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+      <path d="M36 78 C18 66 20 42 44 42 C56 54 50 72 36 78Z" fill="currentColor"/>
+      <path d="M64 52 C56 30 72 16 92 24 C90 44 78 54 64 52Z" fill="currentColor"/>
+      <path d="M62 56 C78 64 94 58 102 44" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+    <svg class="splash-leaf splash-leaf--right" viewBox="0 0 120 120" fill="none">
+      <path d="M10 110 C25 70 60 35 110 20" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+      <path d="M36 78 C18 66 20 42 44 42 C56 54 50 72 36 78Z" fill="currentColor"/>
+      <path d="M64 52 C56 30 72 16 92 24 C90 44 78 54 64 52Z" fill="currentColor"/>
+    </svg>
+  </div>
+
+  <div class="splash-screen__content">
+    <svg class="splash-illustration" viewBox="0 0 320 210" role="img" aria-label="Illustration of a bird in flight">
+      <g class="splash-flight-dots" fill="#c99a3e">
+        <circle cx="36" cy="156" r="4"/>
+        <circle cx="58" cy="144" r="5.5"/>
+        <circle cx="82" cy="134" r="3.5"/>
+      </g>
+      <g class="splash-bird">
+        <!-- Far wing -->
+        <path class="splash-wing-back" d="M150 100 C130 76 118 44 128 24 C146 34 160 62 164 94Z" fill="#7bc7a6"/>
+        <!-- Tail feathers -->
+        <path d="M126 114 L70 150 L94 152 L138 128Z" fill="#235648"/>
+        <path d="M126 122 L84 164 L108 158 L144 132Z" fill="#2f6f5e"/>
+        <!-- Body -->
+        <ellipse cx="164" cy="112" rx="54" ry="32" transform="rotate(-18 164 112)" fill="#2f6f5e"/>
+        <path d="M160 90 C192 84 216 98 212 120 C206 140 176 146 154 134 C142 126 144 98 160 90Z" fill="#fffdf8"/>
+        <!-- Head -->
+        <circle cx="212" cy="82" r="24" fill="#2f6f5e"/>
+        <path d="M206 62 C210 46 222 44 228 60 C220 58 212 60 206 62Z" fill="#235648"/>
+        <!-- Beak & eye -->
+        <path d="M233 77 L262 70 L235 88Z" fill="#e6be35"/>
+        <circle cx="220" cy="77" r="3.8" fill="#1c2e26"/>
+        <circle cx="221.2" cy="75.8" r="1.2" fill="#fffdf8"/>
+        <!-- Near wing -->
+        <path class="splash-wing-front" d="M154 104 C158 72 176 34 202 20 C206 50 190 84 168 110Z" fill="#fffdf8"/>
+        <path d="M162 96 C172 74 184 52 197 34" stroke="#cfe3d4" stroke-width="3" stroke-linecap="round" fill="none"/>
+      </g>
+      <path d="M232 158 C252 150 276 152 296 142" stroke="#2f6f5e" stroke-width="3" stroke-linecap="round" stroke-opacity="0.35" fill="none"/>
+      <path d="M260 152 C250 138 258 128 272 132 C272 144 268 150 260 152Z" fill="#7bc7a6" fill-opacity="0.65"/>
+    </svg>
+
+    <div class="splash-brand">
+      <span class="splash-brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+          <path d="M50 15c-8.5.5-14.3 4.3-18.5 9L20 20l5.8 8.2C21 30.5 15 34 13 41c6.4-1.6 11.4-1 15.3.8-2.1 5.6-7.1 9.5-12.7 11 7.6 2.9 16.9 2 23.8-3 8-5.8 12.2-16.6 11.2-26.8-.3-3.4-1.3-6.6-3.2-10Z" fill="#f7f4ec"/>
+          <circle cx="43.5" cy="24" r="2" fill="#2f6f5e"/>
+          <path d="M50 15l5-2.5" stroke="#f7f4ec" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="splash-brand__name">{{ app_name }}</span>
+    </div>
+
+    <p class="splash-tagline" aria-label="Discover. Identify. Explore.">
+      <span>Discover<span class="splash-tagline__dot splash-tagline__dot--1">.</span></span>
+      <span>Identify<span class="splash-tagline__dot splash-tagline__dot--2">.</span></span>
+      <span>Explore<span class="splash-tagline__dot splash-tagline__dot--3">.</span></span>
+    </p>
+  </div>
+
+  <div class="splash-loader" role="status" aria-live="polite">
+    <div class="splash-loader__track"><div class="splash-loader__bar"></div></div>
+    <p class="splash-loader__text" data-splash-status>Loading your logbook…</p>
+  </div>
+
+  <button class="splash-skip" type="button" data-splash-skip>{{ splash_label }}</button>
+</section>

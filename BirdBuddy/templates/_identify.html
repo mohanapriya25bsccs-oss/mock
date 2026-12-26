@@ -1,0 +1,193 @@
+{%- set section_id = section_id or 'identify' -%}
+<section class="section" id="{{ section_id }}" aria-labelledby="identify-heading">
+  <div class="identify-card">
+    <div class="identify-card__head">
+      <div>
+        <p class="eyebrow"><svg class="icon"><use href="#i-sparkle"></use></svg> AI bird identification</p>
+        <h2 id="identify-heading">Which bird did you just see?</h2>
+        <p>Identify a bird from a photo, live camera, visual clues, or a bird call recording. Uncertain predictions are clearly labeled and never presented as confirmed.</p>
+      </div>
+      {% if ai_info and ai_info.configured %}
+        <span class="identify-card__badge verified-badge"><svg class="icon"><use href="#i-check"></use></svg> Live AI Vision ({{ ai_info.provider }})</span>
+      {% else %}
+        <span class="identify-card__badge"><svg class="icon"><use href="#i-compass"></use></svg> On-device guide matcher</span>
+      {% endif %}
+    </div>
+
+    <div class="identify-tabs" role="tablist" aria-label="Identification method">
+      <button type="button" class="identify-tab is-active" id="tab-photo-id" role="tab" aria-selected="true" aria-controls="panel-photo-id">
+        <svg class="icon"><use href="#i-camera"></use></svg> Photo &amp; clues
+      </button>
+      <button type="button" class="identify-tab" id="tab-audio-id" role="tab" aria-selected="false" aria-controls="panel-audio-id">
+        <svg class="icon"><use href="#i-feather"></use></svg> Bird call audio
+      </button>
+    </div>
+
+    <div id="panel-photo-id" role="tabpanel" aria-labelledby="tab-photo-id">
+      {% if not (ai_info and ai_info.configured) %}
+        <div class="notice-banner notice-banner--info">
+          <strong>Live AI vision is not configured yet</strong>
+          <span>To enable genuine cloud AI photo recognition, set <code>GEMINI_API_KEY</code> or <code>OPENAI_API_KEY</code> in your server <code>.env</code> file. Without an API key, BirdBuddy only runs its transparent local color/field-guide matcher and clearly marks uncertain results.</span>
+        </div>
+      {% endif %}
+
+      <form class="identify-form" id="identify-form" novalidate>
+        <div class="identify-field identify-field--full">
+          <span class="identify-field__label">Bird photo <span class="muted">(optional)</span></span>
+          <div class="identify-studio">
+            <div class="identify-preview" id="identify-preview" aria-live="polite">
+              <video id="identify-video" class="identify-preview__video" autoplay playsinline muted hidden></video>
+              <img id="identify-preview-img" class="identify-preview__img" alt="Selected bird photo preview" hidden>
+              <div class="identify-preview__empty" id="identify-preview-empty">
+                <svg class="icon"><use href="#i-camera"></use></svg>
+                <strong>Preview appears here</strong>
+                <small>No photo selected</small>
+              </div>
+              <div class="identify-preview__live" id="identify-camera-live" hidden>
+                <span class="identify-live-dot" aria-hidden="true"></span> Camera live
+              </div>
+              <button class="identify-preview__remove" id="identify-photo-clear" type="button" hidden aria-label="Remove selected photo">
+                <svg class="icon"><use href="#i-x"></use></svg> Remove
+              </button>
+            </div>
+            <div class="identify-studio__actions">
+              <button class="btn btn--primary btn--compact" type="button" id="identify-camera-open">
+                <svg class="icon"><use href="#i-camera"></use></svg> Take photo
+              </button>
+              <button class="btn btn--primary btn--compact" type="button" id="identify-camera-capture" hidden>
+                <svg class="icon"><use href="#i-camera"></use></svg> Capture
+              </button>
+              <button class="btn btn--secondary btn--compact" type="button" id="identify-camera-retake" hidden>
+                <svg class="icon"><use href="#i-camera"></use></svg> Retake
+              </button>
+              <button class="btn btn--secondary btn--compact" type="button" id="identify-camera-close" hidden>Close camera</button>
+              <label class="btn btn--secondary btn--compact" for="identify-gallery" id="identify-gallery-label">
+                <svg class="icon"><use href="#i-phone"></use></svg> Gallery
+              </label>
+              <input type="file" id="identify-camera" name="photo" accept="image/*" capture="environment" class="sr-only" data-identify-source data-identify-fallback="camera">
+              <input type="file" id="identify-gallery" name="photo" accept="image/*" class="sr-only" data-identify-source>
+              <canvas id="identify-canvas" class="sr-only" aria-hidden="true"></canvas>
+              <small class="identify-studio__name" id="identify-photo-name">PNG, JPG, WEBP or GIF · up to 5 MB</small>
+              <small class="identify-studio__hint" id="identify-camera-hint">Camera access is requested only when you tap Take photo.</small>
+            </div>
+          </div>
+        </div>
+
+        <fieldset class="identify-field identify-field--full">
+          <legend class="identify-field__legend">Plumage color</legend>
+          <div class="identify-chips">
+            {% for value, label in color_choices %}
+              <label class="identify-chip">
+                <input type="radio" name="color" value="{{ value }}">
+                <span><i class="identify-chip__dot" style="background: {{ {'red':'#d33f49','orange':'#c85a3f','yellow':'#e6be35','blue':'#3b74b8','green':'#2e8b6e','black-white':'#2f363b','brown':'#9b7a5b','grey':'#a89182'}[value] }}"></i>{{ label }}</span>
+              </label>
+            {% endfor %}
+          </div>
+        </fieldset>
+
+        <div class="identify-row identify-field--full">
+          <div class="identify-field">
+            <label for="identify-size">Size</label>
+            <select id="identify-size" name="size">
+              <option value="">Any size</option>
+              {% for value, label in size_choices %}<option value="{{ value }}">{{ label }}</option>{% endfor %}
+            </select>
+          </div>
+          <div class="identify-field">
+            <label for="identify-habitat">Where did you see it?</label>
+            <select id="identify-habitat" name="habitat">
+              <option value="">Anywhere</option>
+              {% for value, label in habitat_choices %}<option value="{{ value }}">{{ label }}</option>{% endfor %}
+            </select>
+          </div>
+        </div>
+
+        <div class="identify-field identify-field--full">
+          <label for="identify-notes">Field marks or behavior <span class="muted">(optional)</span></label>
+          <input id="identify-notes" name="notes" type="text" maxlength="300" placeholder="e.g. red crest, singing from a shrub, drumming on a tree">
+        </div>
+
+        <div class="identify-actions">
+          <button class="btn btn--primary" type="submit" id="identify-submit">
+            <svg class="icon"><use href="#i-sparkle"></use></svg> <span>Identify bird</span>
+          </button>
+          <button class="btn btn--secondary" type="reset" id="identify-reset">Clear</button>
+        </div>
+        <p class="identify-note">Privacy &amp; safety: API credentials stay strictly on the Python Flask backend. Uploaded images are validated for real image headers, never stored by the identifier, and rejected if invalid or non-bird. Camera permission is used only when you open the camera.</p>
+      </form>
+
+      <div class="identify-quick" aria-label="Quick identification examples">
+        <span>Try a clue:</span>
+        <button type="button" data-identify-preset='{"color":"red","notes":"crest singing shrub"}'>Red with a crest</button>
+        <button type="button" data-identify-preset='{"color":"yellow","habitat":"feeder","size":"small"}'>Yellow at the feeder</button>
+        <button type="button" data-identify-preset='{"color":"black-white","notes":"drumming trunk"}'>Black &amp; white on a trunk</button>
+        <button type="button" data-identify-preset='{"color":"green","size":"tiny","notes":"hovering nectar flower"}'>Tiny green hoverer</button>
+      </div>
+
+      <div class="identify-loading" id="identify-loading" role="status" aria-live="polite" hidden>
+        <span class="identify-loading__scanner" aria-hidden="true">
+          <svg class="icon"><use href="#i-sparkle"></use></svg>
+        </span>
+        <div class="identify-loading__copy">
+          <strong>Analyzing your bird…</strong>
+          <span>Checking image validity and comparing species details</span>
+        </div>
+        <div class="identify-loading__track" aria-hidden="true"><div class="identify-loading__bar"></div></div>
+      </div>
+
+      <div id="identify-results" class="identify-results" aria-live="polite" hidden></div>
+      <div id="identify-retry" hidden style="margin-top:0.75rem">
+        <button type="button" class="btn btn--secondary btn--compact" id="identify-retry-btn">Try another photo</button>
+      </div>
+      <p id="identify-status" class="identify-status" role="status" hidden></p>
+
+      <div id="identify-assistant-wrap" class="card assistant-card" style="margin-top:1rem" hidden>
+        <div>
+          <p class="eyebrow"><svg class="icon"><use href="#i-sparkle"></use></svg> Bird Information Assistant</p>
+          <h3 id="assistant-bird-title">Ask about this bird</h3>
+          <p class="muted">Grounded in BirdBuddy's bird records. Uncertainty is clearly noted.</p>
+        </div>
+        <div class="assistant-prompts">
+          <button type="button" data-assistant-q="What does it eat and where does it live?">Diet &amp; habitat</button>
+          <button type="button" data-assistant-q="Does this bird migrate?">Migration</button>
+          <button type="button" data-assistant-q="What is its conservation status?">Conservation</button>
+          <button type="button" data-assistant-q="Share interesting behavior facts.">Behavior &amp; facts</button>
+        </div>
+        <form class="assistant-form" id="identify-assistant-form">
+          <input type="text" id="identify-assistant-input" maxlength="500" placeholder="Ask about behavior, habitat, diet, migration…" required>
+          <button type="submit" class="btn btn--primary btn--compact">Ask</button>
+        </form>
+        <div id="identify-assistant-answer" class="assistant-answer" hidden></div>
+      </div>
+    </div>
+
+    <div id="panel-audio-id" role="tabpanel" aria-labelledby="tab-audio-id" hidden>
+      {% if audio_info and audio_info.configured %}
+        <div class="notice-banner notice-banner--info">
+          <strong>BirdNET audio service ready</strong>
+          <span>Backend: <code>{{ audio_info.backend }}</code>. Upload or record a clear bird call.</span>
+        </div>
+      {% else %}
+        <div class="notice-banner">
+          <strong>BirdNET audio recognition is not configured on this server</strong>
+          <span>You can record or upload a clip to inspect its metadata, but BirdBuddy will honestly return a not-configured message until <code>BIRDBUDDY_BIRDNET_URL</code> or local <code>birdnetlib</code> is set up. No fake audio results are generated.</span>
+        </div>
+      {% endif %}
+
+      <form id="audio-identify-form" class="audio-studio" novalidate>
+        <div class="audio-studio__controls">
+          <button type="button" class="btn btn--primary btn--compact" id="audio-record-start">Record bird call</button>
+          <button type="button" class="btn btn--secondary btn--compact" id="audio-record-stop" hidden>Stop recording</button>
+          <label class="btn btn--secondary btn--compact" for="audio-file-input">Upload audio file</label>
+          <input type="file" id="audio-file-input" name="audio" accept="audio/*,.wav,.mp3,.ogg,.flac,.m4a,.webm" class="sr-only">
+          <button type="submit" class="btn btn--primary btn--compact" id="audio-submit">Analyze recording</button>
+        </div>
+        <small class="muted">Supported formats: WAV, MP3, OGG, FLAC, M4A, WEBM · up to 10 MB. Microphone permission is requested only when you tap Record.</small>
+        <audio id="audio-preview" class="audio-player" controls hidden></audio>
+        <div id="audio-selected-meta" class="audio-meta">No recording selected yet.</div>
+        <div id="audio-status" class="identify-status" role="status" hidden></div>
+        <div id="audio-results" hidden></div>
+      </form>
+    </div>
+  </div>
+</section>

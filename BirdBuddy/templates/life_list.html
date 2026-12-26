@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% from "_macros.html" import bird_image %}
+{% block title %}Life List{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <p class="eyebrow">Your deduplicated species checklist</p>
+    <h1>Life List</h1>
+  </div>
+  <span class="badge badge--accent">{{ unique_total }} unique species</span>
+</div>
+
+<section class="card life-progress" aria-label="Life list progress">
+  <div class="life-progress__top">
+    <div>
+      <strong>{{ (seen|length / birds|length * 100)|round|int if birds else 0 }}% of the starter guide discovered</strong>
+      <p class="muted">{{ seen|length }} logged from guide · {{ custom_species|length }} custom species · {{ identified_species_count }} identified species (duplicates removed automatically).</p>
+    </div>
+    <span class="life-progress__emoji" aria-hidden="true">🏅</span>
+  </div>
+  <div class="life-progress__track" role="progressbar"
+       aria-valuenow="{{ seen|length }}" aria-valuemin="0" aria-valuemax="{{ birds|length }}"
+       aria-label="Species seen from the field guide">
+    <div class="life-progress__bar" style="width: {{ (seen|length / birds|length * 100)|round|int if birds else 0 }}%"></div>
+  </div>
+  <div class="life-progress__meta">
+    <span>{{ seen|length }} logged</span>
+    <span>{{ todo|length }} still to discover</span>
+  </div>
+</section>
+
+<nav class="life-tabs" aria-label="Filter life list">
+  <a class="life-tabs__item{% if view == 'all' %} is-active{% endif %}" href="{{ url_for('views.life_list') }}">All <span>{{ birds|length }}</span></a>
+  <a class="life-tabs__item{% if view == 'seen' %} is-active{% endif %}" href="{{ url_for('views.life_list', view='seen') }}">Seen <span>{{ seen|length }}</span></a>
+  <a class="life-tabs__item{% if view == 'todo' %} is-active{% endif %}" href="{{ url_for('views.life_list', view='todo') }}">To discover <span>{{ todo|length }}</span></a>
+</nav>
+
+{% set displayed = birds if view == 'all' else (seen if view == 'seen' else todo) %}
+{% if displayed %}
+  <div class="life-grid">
+    {% for bird in displayed %}
+      {% set is_seen = bird.sighting_count > 0 %}
+      <article class="card life-card{% if not is_seen %} life-card--unseen{% endif %} card--interactive">
+        <a class="life-card__art" href="{{ url_for('views.bird_detail', bird_id=bird.id) }}" aria-label="View {{ bird.common_name }}">
+          {{ bird_image(bird) }}
+          <span class="life-card__status">{{ '✓' if is_seen else ('★' if bird.identified_only else '?') }}</span>
+        </a>
+        <div class="life-card__body">
+          <h3><a href="{{ url_for('views.bird_detail', bird_id=bird.id) }}">{{ bird.common_name }}</a></h3>
+          <p class="muted-italic">{{ bird.scientific_name }}</p>
+          {% if is_seen %}
+            <p class="life-card__meta">{{ bird.sighting_count }} sighting{{ '' if bird.sighting_count == 1 else 's' }}{% if last_seen.get(bird.id) %} · last {{ last_seen[bird.id][:10] }}{% endif %}</p>
+            <a class="text-link" href="{{ url_for('views.new_sighting', bird_id=bird.id, name=bird.common_name) }}">Log another <svg class="icon"><use href="#i-chevron"></use></svg></a>
+          {% elif bird.identified_only %}
+            <p class="life-card__meta">Identified · log to confirm</p>
+            <a class="text-link" href="{{ url_for('views.new_sighting', bird_id=bird.id, name=bird.common_name) }}">Log sighting <svg class="icon"><use href="#i-chevron"></use></svg></a>
+          {% else %}
+            <p class="life-card__meta">{{ bird.family }}</p>
+            <a class="text-link" href="{{ url_for('views.new_sighting', bird_id=bird.id, name=bird.common_name) }}">Log first sighting <svg class="icon"><use href="#i-chevron"></use></svg></a>
+          {% endif %}
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="empty-state card">
+    <span class="empty-state__emoji" aria-hidden="true">🔭</span>
+    <h3>{{ 'Every guide species logged!' if view == 'todo' else 'No species in this view yet' }}</h3>
+    <p>{{ 'Explore the field guide or log a new sighting to keep growing your list.' if view == 'todo' else 'Log a sighting to add your first species.' }}</p>
+    <a class="btn btn--primary" href="{{ url_for('views.new_sighting') }}">Log a sighting</a>
+  </div>
+{% endif %}
+
+{% if custom_species %}
+<section class="section">
+  <h2 class="section__title">Additional species (outside starter guide)</h2>
+  <div class="route-grid">
+    {% for sp in custom_species %}
+      <article class="card">
+        <h3>{{ sp.common_name }}</h3>
+        <p class="muted">{{ sp.source }}{% if sp.sighting_count %} · {{ sp.sighting_count }} sighting{{ '' if sp.sighting_count == 1 else 's' }}{% endif %}</p>
+        <p class="muted">First recorded: {{ sp.first_seen[:10] }}</p>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<section class="section">
+  <div class="card settings-group">
+    <div class="settings-row">
+      <div>
+        <strong>Save your favorite birds</strong>
+        <p class="muted">Heart species in the field guide to pin them to your favorites.</p>
+      </div>
+      <a class="btn btn--secondary btn--compact" href="{{ url_for('views.favorites') }}">Favorites</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

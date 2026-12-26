@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#2f6f5e">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="BirdBuddy — Discover. Identify. Explore.">
+  <title>Welcome · {{ app_name }}</title>
+  <link rel="icon" href="{{ url_for('static', filename='img/icon.svg') }}" type="image/svg+xml">
+  <link rel="apple-touch-icon" sizes="180x180" href="/static/img/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/tokens.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/splash.css') }}">
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('birdbuddy-theme');
+        var pref = stored || {{ settings.theme | tojson }};
+        document.documentElement.dataset.theme = pref === 'system'
+          ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+          : pref;
+      } catch (e) { document.documentElement.dataset.theme = 'light'; }
+    })();
+  </script>
+  <script src="{{ url_for('static', filename='js/splash.js') }}" defer></script>
+</head>
+<body>
+  {% set splash_redirect = true %}
+  {% set splash_label = 'Enter BirdBuddy' %}
+  {% include "_splash.html" with context %}
+  <noscript>
+    <p style="text-align:center;padding:2rem;font-family:system-ui,sans-serif">
+      <a href="{{ url_for('views.dashboard') }}">Continue to {{ app_name }}</a>
+    </p>
+  </noscript>
+</body>
+</html>

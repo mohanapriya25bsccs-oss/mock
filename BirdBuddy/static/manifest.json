@@ -1,0 +1,79 @@
+{
+  "id": "/",
+  "name": "BirdBuddy",
+  "short_name": "BirdBuddy",
+  "description": "A mobile-first backyard bird logbook and field guide.",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": ["lifestyle", "education"],
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "background_color": "#f7f4ec",
+  "theme_color": "#2f6f5e",
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "/static/img/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/static/img/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/static/img/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/static/img/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/static/img/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Log a sighting",
+      "short_name": "Log bird",
+      "description": "Add a new bird sighting to your logbook",
+      "url": "/sightings/new",
+      "icons": [{ "src": "/static/img/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Identify a bird",
+      "short_name": "Identify",
+      "description": "Match a bird by color, size, and field marks",
+      "url": "/identify",
+      "icons": [{ "src": "/static/img/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Life List",
+      "short_name": "Life List",
+      "description": "Track the species you have logged",
+      "url": "/life-list",
+      "icons": [{ "src": "/static/img/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Field Guide",
+      "short_name": "Explore",
+      "description": "Browse the backyard bird field guide",
+      "url": "/guide",
+      "icons": [{ "src": "/static/img/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

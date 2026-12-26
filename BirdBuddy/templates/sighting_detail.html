@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}{{ sighting.common_name }}{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <a class="back-link" href="{{ url_for('views.sightings') }}">
+    <svg class="icon"><use href="#i-arrow-left"></use></svg> Back to logbook
+  </a>
+</div>
+
+<article class="card detail-hero" style="--bird-accent: {{ sighting.bird_color or 'var(--color-accent)' }}">
+  {% if sighting.photo_filename %}
+    <img class="detail-hero__photo" src="{{ url_for('static', filename='uploads/' ~ sighting.photo_filename) }}" alt="{{ sighting.common_name }} sighting">
+  {% elif sighting.bird_photo_path %}
+    <img class="detail-hero__photo" src="{{ sighting.bird_photo_path }}" alt="{{ sighting.common_name }} portrait">
+  {% else %}
+    <div class="detail-hero__art" aria-hidden="true">{{ sighting.bird_icon or '🐦' }}</div>
+  {% endif %}
+  <div class="detail-hero__body">
+    <p class="eyebrow">{{ sighting.bird_family or 'Field sighting' }}</p>
+    <h1>{{ sighting.common_name }}</h1>
+    {% if sighting.scientific_name %}<p class="muted-italic">{{ sighting.scientific_name }}</p>{% endif %}
+    <div class="detail-hero__badges">
+      <span class="badge badge--soft">Count: {{ sighting.count }}</span>
+      {% if sighting.weather %}<span class="badge badge--soft">{{ sighting.weather }}</span>{% endif %}
+    </div>
+  </div>
+</article>
+
+<section class="section" aria-labelledby="details-heading">
+  <h2 id="details-heading" class="section__title">Details</h2>
+  <div class="card info-list">
+    <div class="info-list__row">
+      <span class="info-list__icon"><svg class="icon"><use href="#i-calendar"></use></svg></span>
+      <div><small>Observed</small><strong>{{ sighting.observed_at|replace('T', ' ') }}</strong></div>
+    </div>
+    <div class="info-list__row">
+      <span class="info-list__icon"><svg class="icon"><use href="#i-pin"></use></svg></span>
+      <div><small>Location</small><strong>{{ sighting.location }}</strong></div>
+    </div>
+    {% if sighting.bird_id %}
+      <div class="info-list__row">
+        <span class="info-list__icon"><svg class="icon"><use href="#i-book"></use></svg></span>
+        <div>
+          <small>Field guide</small>
+          <strong><a href="{{ url_for('views.bird_detail', bird_id=sighting.bird_id) }}">View species profile →</a></strong>
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+{% if sighting.notes %}
+<section class="section" aria-labelledby="notes-heading">
+  <h2 id="notes-heading" class="section__title">Field notes</h2>
+  <div class="card notes-card">{{ sighting.notes }}</div>
+</section>
+{% endif %}
+
+<div class="action-row">
+  <a class="btn btn--secondary" href="{{ url_for('views.edit_sighting', sighting_id=sighting.id) }}">
+    <svg class="icon"><use href="#i-edit"></use></svg> Edit
+  </a>
+  <form method="post" action="{{ url_for('views.delete_sighting', sighting_id=sighting.id) }}" data-confirm="Delete this sighting? This cannot be undone.">
+    {% if csrf_enabled %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endif %}
+    <button class="btn btn--danger" type="submit"><svg class="icon"><use href="#i-trash"></use></svg> Delete</button>
+  </form>
+</div>
+{% endblock %}

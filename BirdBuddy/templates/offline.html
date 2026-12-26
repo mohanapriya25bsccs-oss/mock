@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Offline{% endblock %}
+
+{% block content %}
+<div class="empty-state card error-page">
+  <span class="empty-state__emoji" aria-hidden="true">📡</span>
+  <p class="eyebrow">No connection</p>
+  <h1>You're offline</h1>
+  <p>BirdBuddy saved the pages you visited recently, but new sightings and live updates need a connection. Reconnect and try again.</p>
+  <div class="action-row action-row--inline">
+    <button class="btn btn--primary" type="button" onclick="location.reload()">Try again</button>
+    <a class="btn btn--secondary" href="{{ url_for('views.dashboard') }}">Go home</a>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,151 @@
+/* Personal user profile — Prompt 10 */
+
+.profile-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+.profile-facts span {
+  padding: 0.3rem 0.7rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+  font-weight: 600;
+}
+
+.profile-chart { padding: var(--space-5); }
+.profile-chart__bars {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--space-2);
+  align-items: end;
+}
+.profile-chart__col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+}
+.profile-chart__count {
+  font-size: 0.7rem;
+  color: var(--color-muted);
+  font-weight: 700;
+}
+.profile-chart__track {
+  display: flex;
+  align-items: flex-end;
+  width: 100%;
+  max-width: 2.5rem;
+  height: 6.5rem;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-2);
+  overflow: hidden;
+}
+.profile-chart__fill {
+  width: 100%;
+  min-height: 4%;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(180deg, var(--color-accent), color-mix(in srgb, var(--color-accent) 65%, var(--color-gold)));
+  transition: height 300ms var(--ease-out);
+}
+.profile-chart__label {
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+  font-weight: 650;
+}
+.profile-chart__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  margin-top: var(--space-4);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border);
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+}
+.profile-chart__meta strong { color: var(--color-text); }
+
+.activity-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+.activity-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+}
+.activity-item:last-child { border-bottom: 0; }
+.activity-item__thumb {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: var(--radius-sm);
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+  overflow: hidden;
+}
+.activity-item__thumb img { width: 100%; height: 100%; object-fit: cover; }
+.activity-item__thumb .icon { width: 1.25rem; height: 1.25rem; }
+.activity-item__copy { min-width: 0; flex: 1; }
+.activity-item__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+.activity-item__top strong { font-size: var(--text-sm); }
+.activity-item__top .badge { text-transform: capitalize; }
+.activity-item__copy p { margin: 0.15rem 0 0; font-size: var(--text-xs); }
+
+.profile-bird-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+.profile-bird { overflow: hidden; text-decoration: none; color: inherit; }
+.profile-bird:hover { transform: translateY(-2px); box-shadow: var(--color-shadow-lg); }
+.profile-bird__art {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  background: var(--color-accent-soft);
+  overflow: hidden;
+}
+.profile-bird__art img { width: 100%; height: 100%; object-fit: cover; }
+.profile-bird__emoji { font-size: 2.5rem; }
+.profile-bird__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: var(--space-3);
+}
+.profile-bird__body strong {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  line-height: 1.2;
+}
+.profile-bird__body small { font-size: 0.72rem; color: var(--color-muted); }
+
+.empty-state { padding: var(--space-5); text-align: center; }
+.empty-state p { margin: 0; font-size: var(--text-sm); color: var(--color-muted); }
+
+@media (min-width: 640px) {
+  .profile-bird-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (min-width: 960px) {
+  .profile-bird-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .profile-chart__fill, .profile-bird { transition: none; }
+}

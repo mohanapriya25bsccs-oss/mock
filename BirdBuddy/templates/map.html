@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Birdwatching Map{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <p class="eyebrow">Public wetlands, lakes &amp; reserves</p>
+    <h1>Birdwatching Map</h1>
+  </div>
+  <button type="button" class="btn btn--primary btn--compact" id="map-locate-btn">
+    <svg class="icon"><use href="#i-pin"></use></svg> Use my location
+  </button>
+</div>
+
+<div class="notice-banner notice-banner--info">
+  <strong>Privacy &amp; approximate coordinates</strong>
+  <span>All pins represent <strong>approximate public</strong> wetlands, lakes, forests, and nature reserves. Private home locations are never stored or published. Device location is requested only when you tap <em>Use my location</em>.</span>
+</div>
+
+<nav class="season-tabs" aria-label="Filter birding habitat">
+  {% for cat in ('All', 'Wetland', 'Lake', 'Forest', 'Nature Reserve') %}
+    <a class="btn btn--compact {% if category == cat %}btn--primary{% else %}btn--secondary{% endif %}"
+       href="{{ url_for('views.birding_map', category=cat) }}">{{ cat }}</a>
+  {% endfor %}
+</nav>
+
+<p id="map-status" class="identify-status" role="status" hidden></p>
+
+<section class="section">
+  <div id="birding-map" class="birding-map-box" aria-label="Interactive birdwatching map">
+    <div class="birding-map-fallback">Loading OpenStreetMap &amp; Leaflet… Public location directory is always available below even offline.</div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="places-heading">
+  <h2 id="places-heading" class="section__title">Public birdwatching locations ({{ locations|length }})</h2>
+  <div class="location-grid">
+    {% for loc in locations %}
+      <article class="card location-card">
+        <div class="route-card__head">
+          <h3>{{ loc.name }}</h3>
+          <span class="badge badge--soft">{{ loc.category }}</span>
+        </div>
+        <p class="muted">{{ loc.region }} · Best: {{ loc.best_season }}</p>
+        <p style="font-size:0.87rem;line-height:1.45;margin:0">{{ loc.description }}</p>
+        <p style="font-size:0.84rem;margin:0"><strong>Notable species:</strong> {{ loc.notable_species }}</p>
+        <span class="location-card__coords">Approx: {{ "%.4f"|format(loc.latitude) }}, {{ "%.4f"|format(loc.longitude) }}</span>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+
+<script id="birding-locations-data" type="application/json">{{ locations | tojson }}</script>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
+<script src="{{ url_for('static', filename='js/map.js') }}" defer></script>
+{% endblock %}

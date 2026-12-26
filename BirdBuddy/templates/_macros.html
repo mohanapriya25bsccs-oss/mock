@@ -1,0 +1,82 @@
+{% macro bird_image(bird, css_class='bird-portrait', alt='') %}
+  {% if bird.photo_path %}
+    <img class="{{ css_class }}" src="{{ bird.photo_path }}" alt="{{ alt or bird.common_name }}" loading="lazy" decoding="async">
+  {% else %}
+    <span class="bird-portrait {{ css_class }}" role="img" aria-label="{{ alt or bird.common_name }}" style="display:grid;place-items:center;font-size:3.5rem">{{ bird.icon or '🐦' }}</span>
+  {% endif %}
+{% endmacro %}
+
+{% macro sighting_card(sighting, show_delete=false) %}
+  <article class="card sighting-card card--interactive">
+    <div class="sighting-card__avatar" style="--bird-accent: {{ sighting.bird_color or 'var(--color-accent)' }}">
+      {% if sighting.photo_filename %}
+        <img src="{{ url_for('static', filename='uploads/' ~ sighting.photo_filename) }}" alt="{{ sighting.common_name }} sighting photo" loading="lazy" decoding="async">
+      {% elif sighting.bird_photo_path %}
+        <img src="{{ sighting.bird_photo_path }}" alt="{{ sighting.common_name }}" loading="lazy" decoding="async">
+      {% else %}
+        <span aria-hidden="true">{{ sighting.bird_icon or '🐦' }}</span>
+      {% endif %}
+    </div>
+    <div class="sighting-card__body">
+      <div class="sighting-card__top">
+        <h3 class="sighting-card__title">
+          <a href="{{ url_for('views.sighting_detail', sighting_id=sighting.id) }}">{{ sighting.common_name }}</a>
+        </h3>
+        {% if sighting.count > 1 %}<span class="badge badge--soft">×{{ sighting.count }}</span>{% endif %}
+      </div>
+      <div class="sighting-card__meta">
+        <span><svg class="icon"><use href="#i-pin"></use></svg>{{ sighting.location }}</span>
+        <span><svg class="icon"><use href="#i-calendar"></use></svg>{{ sighting.observed_at|replace('T', ' ') }}</span>
+      </div>
+      {% if sighting.notes %}
+        <p class="sighting-card__notes">{{ sighting.notes|truncate(130) }}</p>
+      {% endif %}
+      {% if sighting.photo_filename %}
+        <img class="sighting-card__photo" src="{{ url_for('static', filename='uploads/' ~ sighting.photo_filename) }}" alt="Photo of {{ sighting.common_name }}" loading="lazy" decoding="async">
+      {% endif %}
+      {% if show_delete %}
+        <div class="sighting-card__actions">
+          <a class="text-link" href="{{ url_for('views.edit_sighting', sighting_id=sighting.id) }}">Edit</a>
+          <form method="post" action="{{ url_for('views.delete_sighting', sighting_id=sighting.id) }}" data-confirm="Delete this {{ sighting.common_name }} sighting?">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() if csrf_enabled else '' }}">
+            <button type="submit" class="sighting-card__delete-btn">
+              <svg class="icon"><use href="#i-trash"></use></svg> Delete
+            </button>
+          </form>
+        </div>
+      {% endif %}
+    </div>
+    <a class="sighting-card__arrow" href="{{ url_for('views.sighting_detail', sighting_id=sighting.id) }}" aria-label="View {{ sighting.common_name }} sighting">
+      <svg class="icon"><use href="#i-chevron"></use></svg>
+    </a>
+  </article>
+{% endmacro %}
+
+{% macro bird_card(bird, favorite_ids=none, show_favorite=true) %}
+  <article class="card bird-card card--interactive">
+    <div class="bird-card__art" style="--bird-accent: {{ bird.color_hex }}">
+      {{ bird_image(bird) }}
+      {% if show_favorite %}
+        <button class="fav-btn{% if bird.id in (favorite_ids or []) %} is-favorite{% endif %}"
+                type="button"
+                data-favorite-id="{{ bird.id }}"
+                aria-pressed="{{ 'true' if bird.id in (favorite_ids or []) else 'false' }}"
+                aria-label="{{ 'Remove' if bird.id in (favorite_ids or []) else 'Add' }} {{ bird.common_name }} {{ 'from' if bird.id in (favorite_ids or []) else 'to' }} favorites">
+          <svg class="icon"><use href="#i-heart"></use></svg>
+        </button>
+      {% endif %}
+    </div>
+    <div class="bird-card__body">
+      <h3 class="bird-card__name"><a href="{{ url_for('views.bird_detail', bird_id=bird.id) }}">{{ bird.common_name }}</a></h3>
+      <p class="bird-card__sci">{{ bird.scientific_name }}</p>
+      {% if bird.description %}
+        <p class="bird-card__desc">{{ bird.description|truncate(90) }}</p>
+      {% endif %}
+      <div class="bird-card__tags">
+        <span class="chip">{{ bird.family }}</span>
+        {% if bird.is_sample_data %}<span class="sample-badge">Sample</span>{% endif %}
+        {% if bird.sighting_count %}<span class="chip chip--soft">{{ bird.sighting_count }} seen</span>{% endif %}
+      </div>
+    </div>
+  </article>
+{% endmacro %}

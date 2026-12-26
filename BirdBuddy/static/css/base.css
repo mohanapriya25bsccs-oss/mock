@@ -1,0 +1,132 @@
+/* Reset and base typography */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--color-bg);
+  background-image: radial-gradient(circle at 12% 0%, color-mix(in srgb, var(--color-accent-soft) 55%, transparent) 0, transparent 42%),
+                    radial-gradient(circle at 92% 12%, color-mix(in srgb, var(--color-gold-soft) 55%, transparent) 0, transparent 38%);
+  background-attachment: fixed;
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, p { margin: 0; }
+h1, h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+h1 { font-size: var(--text-2xl); line-height: 1.15; }
+h2 { font-size: var(--text-xl); line-height: 1.25; }
+h3 { font-size: var(--text-lg); line-height: 1.3; letter-spacing: -0.01em; }
+
+a { color: var(--color-accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+img, svg { display: block; max-width: 100%; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a, button, input[type="checkbox"], label.toggle-chip, .file-picker {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+[hidden] { display: none !important; }
+
+.svg-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+.icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--space-4);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: var(--space-4);
+  z-index: 100;
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  border-radius: var(--radius-sm);
+}
+.skip-link:focus { top: var(--space-2); text-decoration: none; }
+
+.eyebrow {
+  font-size: var(--text-xs);
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-accent);
+}
+.muted { color: var(--color-muted); font-size: var(--text-sm); }
+.muted-italic { color: var(--color-muted); font-style: italic; font-size: var(--text-sm); font-family: var(--font-display); }
+
+/* Smooth entrance for page content and staggered cards */
+@keyframes bb-rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes bb-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes bb-pop {
+  0% { opacity: 0; transform: scale(0.96) translateY(8px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+.bb-animate { animation: bb-rise 420ms var(--ease-out) both; }
+.bb-animate--slow { animation-duration: 560ms; }
+.app-main > .section,
+.app-main > .hero,
+.app-main > .page-head,
+.app-main > .flash-stack,
+.app-main > .empty-state,
+.app-main > .bird-grid > *,
+.app-main > .stack > * {
+  animation: bb-rise 460ms var(--ease-out) both;
+}
+.app-main > .section:nth-of-type(2) { animation-delay: 60ms; }
+.app-main > .section:nth-of-type(3) { animation-delay: 110ms; }
+.app-main > .section:nth-of-type(4) { animation-delay: 160ms; }
+.app-main > .section:nth-of-type(5) { animation-delay: 210ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-delay: 0ms !important; }
+}

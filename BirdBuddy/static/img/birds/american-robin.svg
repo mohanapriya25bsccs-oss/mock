@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="American Robin bird portrait">
+
+  <defs>
+    <linearGradient id="bg-americanrobin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F3EAD7"/>
+      <stop offset="100%" stop-color="#C6D8C4"/>
+    </linearGradient>
+    <radialGradient id="glow-americanrobin" cx="0.72" cy="0.22" r="0.6">
+      <stop offset="0%" stop-color="#FFF8E6" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#FFF8E6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="body-americanrobin" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#4B5557"/>
+      <stop offset="100%" stop-color="#384346"/>
+    </linearGradient>
+    <linearGradient id="breast-americanrobin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#C86443"/>
+      <stop offset="100%" stop-color="#E8D7BE"/>
+    </linearGradient>
+    <filter id="bokeh-americanrobin" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <filter id="soft-americanrobin" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+    <filter id="shadow-americanrobin" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#1F3A2C" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#bg-americanrobin)"/>
+  <rect width="800" height="600" fill="url(#glow-americanrobin)"/>
+  <g filter="url(#bokeh-americanrobin)" opacity="0.55">
+    <circle cx="120" cy="120" r="72" fill="#FFF7E2"/>
+    <circle cx="690" cy="140" r="95" fill="#F7E2B8"/>
+    <circle cx="615" cy="480" r="80" fill="#9FBF9E"/>
+    <circle cx="160" cy="470" r="65" fill="#E7C89A"/>
+    <circle cx="430" cy="90" r="48" fill="#FFFFFF"/>
+  </g>
+  <path d="M0 470 Q160 420 320 460 T640 440 T800 470 L800 600 L0 600Z" fill="#799579" opacity="0.20"/>
+  <path d="M0 520 Q200 470 420 510 T800 490 L800 600 L0 600Z" fill="#4F7258" opacity="0.16"/>
+
+  <path d="M40 500 C220 455 520 470 780 430" stroke="#6B523D" stroke-width="20"
+        stroke-linecap="round" fill="none" opacity="0.85"/>
+  <path d="M150 474 C140 440 160 425 185 432" stroke="#6E8F68" stroke-width="8" stroke-linecap="round" fill="none"/>
+  <path d="M185 432 C165 412 140 418 135 438 C152 448 172 446 185 432Z" fill="#7A9D72"/>
+  <path d="M620 452 C640 420 670 415 690 430" stroke="#6E8F68" stroke-width="7" stroke-linecap="round" fill="none"/>
+  <path d="M690 430 C675 405 645 405 636 425 C654 440 676 442 690 430Z" fill="#89AA7E"/>
+<g filter="url(#shadow-americanrobin)">
+
+    <path d="M343 346
+             L227 456
+             L291 464
+             L394 385Z"
+          fill="#333D40"/>
+    <path d="M366 363
+             L272 470
+             L336 466
+             L422 382Z"
+          fill="#384346" opacity="0.85"/>
+
+    <ellipse cx="405" cy="325" rx="112" ry="84" transform="rotate(-14 405 325)"
+             fill="url(#body-americanrobin)"/>
+    <path d="M383 262
+             C483 254, 523 333, 467 396
+             C411 413, 343 371, 383 262Z"
+             fill="url(#breast-americanrobin)"/>
+
+    <path d="M355 296
+             C304 338, 366 405, 436 377
+             C411 342, 399 312, 355 296Z"
+          fill="#384346"/>
+    <path d="M343 333 Q394 367 425 371"
+          fill="none" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="5" stroke-linecap="round"/>
+<circle cx="474" cy="265" r="56" fill="#414C4E"/>
+<circle cx="498" cy="258" r="7.5" fill="#1D2422"/>
+<circle cx="500" cy="255" r="2.4" fill="#FFFFFF"/>
+
+    <path d="M516 263
+             L554 267
+             L516 279Z"
+          fill="#D9A23C"/>
+
+    <path d="M418 392 L414 470 M436 388 L434 468"
+          stroke="#D9A23C" stroke-width="6" stroke-linecap="round" fill="none"/>
+</g>
+
+  <rect width="800" height="600" fill="none" stroke="#FFFFFF" stroke-opacity="0.25" stroke-width="2"/>
+</svg>

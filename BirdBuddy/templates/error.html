@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Error {{ code }}{% endblock %}
+
+{% block content %}
+<div class="empty-state card error-page">
+  <span class="empty-state__emoji" aria-hidden="true">🕊️</span>
+  <p class="eyebrow">Error {{ code }}</p>
+  <h1>{{ message }}</h1>
+  <p>This bird has flown the coop. Head back to your logbook to keep exploring.</p>
+  <a class="btn btn--primary" href="{{ url_for('views.dashboard') }}">Go home</a>
+</div>
+{% endblock %}

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="Sunlit backyard garden with birds">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0%" stop-color="#F8EED6"/>
+      <stop offset="55%" stop-color="#D9E4CE"/>
+      <stop offset="100%" stop-color="#8FAE91"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="0.78" cy="0.22" r="0.45">
+      <stop offset="0%" stop-color="#FFF6D8" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#FFF6D8" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="hb" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="24"/></filter>
+  </defs>
+  <rect width="1200" height="675" fill="url(#sky)"/>
+  <rect width="1200" height="675" fill="url(#sun)"/>
+  <g filter="url(#hb)" opacity="0.55">
+    <circle cx="140" cy="130" r="95" fill="#FFF8E8"/>
+    <circle cx="1040" cy="180" r="120" fill="#F6DFB4"/>
+    <circle cx="880" cy="520" r="110" fill="#7CA27F"/>
+    <circle cx="320" cy="540" r="90" fill="#E6C796"/>
+  </g>
+  <path d="M0 460 Q250 395 520 445 T1200 410 L1200 675 L0 675Z" fill="#6C926F" opacity="0.45"/>
+  <path d="M0 540 Q300 480 620 525 T1200 490 L1200 675 L0 675Z" fill="#3F6B4E" opacity="0.55"/>
+  <path d="M0 610 Q300 570 620 600 T1200 575 L1200 675 L0 675Z" fill="#244C37" opacity="0.7"/>
+  <path d="M120 600 C220 510 440 515 560 470" stroke="#6B523D" stroke-width="18" stroke-linecap="round" fill="none"/>
+  <!-- Rustic feeder -->
+  <g transform="translate(760 420)">
+    <rect x="0" y="0" width="120" height="70" rx="14" fill="#8A6847"/>
+    <path d="M-12 0 L60 -42 L132 0Z" fill="#6B523D"/>
+    <rect x="28" y="18" width="64" height="26" rx="8" fill="#E5C58C"/>
+    <path d="M60 70 L60 180" stroke="#6B523D" stroke-width="10" stroke-linecap="round"/>
+  </g>
+  <!-- Cardinal silhouette -->
+  <g transform="translate(360 415)">
+    <path d="M-70 20 L-135 70 L-88 65 L-40 45Z" fill="#A93039"/>
+    <ellipse cx="0" cy="0" rx="72" ry="52" transform="rotate(-12)" fill="#C93F46"/>
+    <circle cx="52" cy="-42" r="34" fill="#D14046"/>
+    <path d="M32 -68 Q46 -110 70 -72Z" fill="#D14046"/>
+    <path d="M84 -44 L112 -38 L84 -28Z" fill="#E08D3C"/>
+    <circle cx="64" cy="-48" r="5" fill="#1D2422"/>
+  </g>
+  <!-- Chickadee silhouette -->
+  <g transform="translate(880 350) scale(0.72)">
+    <path d="M-58 16 L-115 58 L-75 55 L-32 38Z" fill="#3B4442"/>
+    <ellipse cx="0" cy="0" rx="62" ry="46" transform="rotate(-12)" fill="#5D6663"/>
+    <ellipse cx="14" cy="14" rx="36" ry="28" fill="#F3EEE0"/>
+    <circle cx="42" cy="-34" r="34" fill="#2B3338"/>
+    <ellipse cx="48" cy="-28" rx="18" ry="14" fill="#F5F1E6"/>
+    <path d="M74 -34 L96 -30 L74 -22Z" fill="#3A3E3D"/>
+    <circle cx="56" cy="-40" r="5" fill="#1D2422"/>
+  </g>
+  <!-- Wildflowers -->
+  <g fill="#E9C77B">
+    <circle cx="140" cy="585" r="10"/><circle cx="175" cy="565" r="8"/>
+    <circle cx="1050" cy="590" r="11"/><circle cx="1090" cy="570" r="9"/>
+  </g>
+</svg>

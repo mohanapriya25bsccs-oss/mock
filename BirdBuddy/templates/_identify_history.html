@@ -1,0 +1,32 @@
+{% set history_items = history | default([]) %}
+<section class="section" id="identify-history" aria-labelledby="identify-history-heading">
+  <div class="section__head">
+    <div>
+      <h2 id="identify-history-heading" class="section__title">Identification history</h2>
+      <p class="muted">Your recent matches, saved automatically to your SQLite logbook.</p>
+    </div>
+    <a class="section__link" href="{{ url_for('views.dashboard_page') }}">Dashboard <svg class="icon"><use href="#i-chevron"></use></svg></a>
+  </div>
+  <ol class="identify-history card" id="identify-history-list">
+    {% for item in history_items %}
+      {% set detail_url = ('/guide/' ~ item.bird_id) if item.bird_id else '/guide' %}
+      {% set log_url = ('/sightings/new?bird_id=' ~ item.bird_id ~ '&name=' ~ (item.common_name | urlencode)) if item.bird_id else '/sightings/new' %}
+      <li class="identify-history__item">
+        <img class="identify-history__art" src="{{ item.photo_path or '/static/img/bird-placeholder.svg' }}" alt="{{ item.common_name }}" loading="lazy" decoding="async">
+        <div class="identify-history__body">
+          <div class="identify-history__top">
+            <a href="{{ detail_url }}"><strong>{{ item.common_name }}</strong></a>
+            <span class="confidence-pill">{{ item.confidence }}% match</span>
+          </div>
+          <p class="muted">{% if item.clue_summary %}{{ item.clue_summary }} · {% endif %}{{ item.created_at[:16] }}</p>
+        </div>
+        <a class="btn btn--secondary btn--compact" href="{{ log_url }}">Log sighting</a>
+      </li>
+    {% else %}
+      <li class="identify-history__empty">
+        <svg class="icon"><use href="#i-sparkle"></use></svg>
+        <p>Your identifications will appear here after your first match. Take a photo or choose a clue above to begin.</p>
+      </li>
+    {% endfor %}
+  </ol>
+</section>

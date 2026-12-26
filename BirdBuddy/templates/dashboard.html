@@ -1,0 +1,269 @@
+{% extends "base.html" %}
+{% from "_macros.html" import bird_image, sighting_card %}
+{% block title %}Your Dashboard{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <p class="eyebrow">Personalized birding insights</p>
+    <h1>Your Dashboard</h1>
+  </div>
+  <a class="btn btn--primary btn--compact" href="{{ url_for('views.new_sighting') }}">
+    <svg class="icon"><use href="#i-plus"></use></svg> Log sighting
+  </a>
+</div>
+
+<section class="card dash-hero" aria-label="Your birding summary">
+  <span class="dash-hero__avatar" aria-hidden="true">{{ display_name[:1]|upper or 'B' }}</span>
+  <div class="dash-hero__copy">
+    <p class="eyebrow">Hello, {{ display_name }}</p>
+    <h2>Every sighting tells a story.</h2>
+    <p class="muted">You've recorded <strong>{{ stats.total_sightings }} sightings</strong> of
+      <strong>{{ stats.species_seen }} unique species</strong> across
+      <strong>{{ statistics.locations_count }} locations</strong>.</p>
+  </div>
+  <div class="dash-hero__actions">
+    <a class="btn btn--primary btn--compact" href="{{ url_for('views.identify_page') }}">
+      <svg class="icon"><use href="#i-sparkle"></use></svg> Identify a bird
+    </a>
+    <a class="btn btn--secondary btn--compact" href="{{ url_for('views.life_list') }}">View Life List</a>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="kpi-heading">
+  <h2 id="kpi-heading" class="sr-only">Key numbers</h2>
+  <div class="dash-kpis">
+    <div class="card dash-kpi dash-kpi--accent">
+      <span class="dash-kpi__icon" aria-hidden="true"><svg class="icon"><use href="#i-binoculars"></use></svg></span>
+      <span class="dash-kpi__value">{{ stats.total_sightings }}</span>
+      <span class="dash-kpi__label">Total sightings</span>
+      <span class="dash-kpi__hint">{{ stats.this_week }} this week</span>
+    </div>
+    <div class="card dash-kpi">
+      <span class="dash-kpi__icon" aria-hidden="true"><svg class="icon"><use href="#i-feather"></use></svg></span>
+      <span class="dash-kpi__value">{{ stats.species_seen }}</span>
+      <span class="dash-kpi__label">Unique species</span>
+      <span class="dash-kpi__hint">of {{ stats.species_in_guide }} in the guide</span>
+    </div>
+    <div class="card dash-kpi">
+      <span class="dash-kpi__icon" aria-hidden="true"><svg class="icon"><use href="#i-heart"></use></svg></span>
+      <span class="dash-kpi__value">{{ stats.favorites }}</span>
+      <span class="dash-kpi__label">Favourite birds</span>
+      <span class="dash-kpi__hint">saved to your heart list</span>
+    </div>
+    <div class="card dash-kpi">
+      <span class="dash-kpi__icon" aria-hidden="true"><svg class="icon"><use href="#i-sparkle"></use></svg></span>
+      <span class="dash-kpi__value">{{ statistics.identifications_count }}</span>
+      <span class="dash-kpi__label">Identifications</span>
+      <span class="dash-kpi__hint">{{ statistics.guide_completion }}% guide explored</span>
+    </div>
+  </div>
+</section>
+
+{# ------------------------------------------------------------ Favourite birds #}
+<section class="section" aria-labelledby="fav-heading">
+  <div class="section__head">
+    <h2 id="fav-heading" class="section__title">Favourite birds</h2>
+    <a class="section__link" href="{{ url_for('views.favorites') }}">All favorites <svg class="icon"><use href="#i-chevron"></use></svg></a>
+  </div>
+  {% if favorite_birds %}
+    <div class="dash-fav-grid">
+      {% for bird in favorite_birds %}
+        <article class="card dash-fav-card card--interactive">
+          <a class="dash-fav-card__art" href="{{ url_for('views.bird_detail', bird_id=bird.id) }}" aria-label="View {{ bird.common_name }}">
+            {{ bird_image(bird) }}
+            <span class="dash-fav-card__heart" aria-hidden="true"><svg class="icon"><use href="#i-heart"></use></svg></span>
+          </a>
+          <div class="dash-fav-card__body">
+            <h3><a href="{{ url_for('views.bird_detail', bird_id=bird.id) }}">{{ bird.common_name }}</a></h3>
+            <p class="muted-italic">{{ bird.scientific_name }}</p>
+            <p class="dash-fav-card__meta">{{ bird.sighting_count }} sighting{{ '' if bird.sighting_count == 1 else 's' }}{% if bird.last_seen %} · last {{ bird.last_seen[:10] }}{% endif %}</p>
+            <a class="text-link" href="{{ url_for('views.new_sighting', bird_id=bird.id, name=bird.common_name) }}">Log sighting <svg class="icon"><use href="#i-chevron"></use></svg></a>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state card">
+      <span class="empty-state__emoji" aria-hidden="true">💛</span>
+      <h3>No favourites yet</h3>
+      <p>Tap the heart on any species in the field guide to pin it here.</p>
+      <a class="btn btn--primary" href="{{ url_for('views.guide') }}">Browse field guide</a>
+    </div>
+  {% endif %}
+</section>
+
+{# -------------------------------------------------------- Recently identified #}
+<section class="section" aria-labelledby="recent-id-heading">
+  <div class="section__head">
+    <h2 id="recent-id-heading" class="section__title">Recently identified birds</h2>
+    <a class="section__link" href="{{ url_for('views.identify_page') }}">Identify another <svg class="icon"><use href="#i-chevron"></use></svg></a>
+  </div>
+  {% if recently_identified %}
+    <div class="dash-id-list">
+      {% for item in recently_identified %}
+        <article class="card dash-id-item card--interactive">
+          <div class="dash-id-item__art" style="--bird-accent: {{ item.bird_color }}">
+            {% if item.photo_filename %}
+              <img src="{{ url_for('static', filename='uploads/' ~ item.photo_filename) }}" alt="{{ item.common_name }}" loading="lazy" decoding="async">
+            {% elif item.photo_path %}
+              <img src="{{ item.photo_path }}" alt="{{ item.common_name }}" loading="lazy" decoding="async">
+            {% else %}
+              <span aria-hidden="true">{{ item.bird_icon }}</span>
+            {% endif %}
+          </div>
+          <div class="dash-id-item__body">
+            <div class="dash-id-item__top">
+              {% if item.bird_id %}
+                <h3><a href="{{ url_for('views.bird_detail', bird_id=item.bird_id) }}">{{ item.common_name }}</a></h3>
+              {% else %}
+                <h3>{{ item.common_name }}</h3>
+              {% endif %}
+              <span class="badge badge--accent">{{ 'AI match' if item.source == 'AI match' else 'Logged' }}</span>
+            </div>
+            {% if item.scientific_name %}<p class="muted-italic">{{ item.scientific_name }}</p>{% endif %}
+            <p class="dash-id-item__detail">{{ item.detail }}</p>
+            {% if item.clue_summary %}<p class="dash-id-item__clues">{{ item.clue_summary }}</p>{% endif %}
+          </div>
+          <div class="dash-id-item__actions">
+            {% if item.bird_id %}
+              <a class="icon-btn" href="{{ url_for('views.bird_detail', bird_id=item.bird_id) }}" aria-label="View {{ item.common_name }} profile" title="View profile">
+                <svg class="icon"><use href="#i-chevron"></use></svg>
+              </a>
+              <a class="icon-btn" href="{{ url_for('views.new_sighting', bird_id=item.bird_id, name=item.common_name) }}" aria-label="Log {{ item.common_name }} sighting" title="Log sighting">
+                <svg class="icon"><use href="#i-plus"></use></svg>
+              </a>
+            {% else %}
+              <a class="icon-btn" href="{{ url_for('views.new_sighting', name=item.common_name) }}" aria-label="Log {{ item.common_name }} sighting" title="Log sighting">
+                <svg class="icon"><use href="#i-plus"></use></svg>
+              </a>
+            {% endif %}
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state card">
+      <span class="empty-state__emoji" aria-hidden="true">✨</span>
+      <h3>Nothing identified yet</h3>
+      <p>Describe a bird or attach a photo to add your first match to this list.</p>
+      <a class="btn btn--primary" href="{{ url_for('views.identify_page') }}">Try the identifier</a>
+    </div>
+  {% endif %}
+</section>
+
+{# ------------------------------------------------------ Birdwatching statistics #}
+<section class="section" aria-labelledby="stats-detail-heading">
+  <div class="section__head">
+    <h2 id="stats-detail-heading" class="section__title">Birdwatching statistics</h2>
+    <span class="section__hint">Live from your SQLite logbook</span>
+  </div>
+
+  <div class="card dash-completion">
+    <div class="dash-completion__top">
+      <div>
+        <strong>Field guide explored</strong>
+        <p class="muted">{{ stats.species_seen }} of {{ stats.species_in_guide }} species logged</p>
+      </div>
+      <span class="dash-completion__pct">{{ statistics.guide_completion }}%</span>
+    </div>
+    <div class="dash-progress" role="progressbar" aria-valuenow="{{ statistics.guide_completion }}"
+         aria-valuemin="0" aria-valuemax="100" aria-label="Percent of field guide species logged">
+      <div class="dash-progress__bar" style="width: {{ statistics.guide_completion }}%"></div>
+    </div>
+    <a class="text-link" href="{{ url_for('views.life_list') }}">Open your Life List <svg class="icon"><use href="#i-chevron"></use></svg></a>
+  </div>
+
+  <div class="card chart-card dash-chart">
+    <h3 class="dash-card-title">Last 7 days</h3>
+    <div class="bar-chart" role="img" aria-label="Sightings per day for the last seven days">
+      {% for day in stats.weekly %}
+        <div class="bar-chart__col">
+          <span class="bar-chart__count">{{ day.count or '' }}</span>
+          <div class="bar-chart__track">
+            <div class="bar-chart__bar{% if day.count %} has-value{% endif %}"
+                 style="height: {{ (day.count / peak * 100)|round|int if day.count else 4 }}%"></div>
+          </div>
+          <span class="bar-chart__label">{{ day.label }}</span>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="dash-stats-grid">
+    <div class="card dash-stat">
+      <span class="dash-stat__value">{{ statistics.this_month }}</span>
+      <span class="dash-stat__label">Sightings in 30 days</span>
+    </div>
+    <div class="card dash-stat">
+      <span class="dash-stat__value">{{ statistics.days_birding }}</span>
+      <span class="dash-stat__label">Days spent birding</span>
+    </div>
+    <div class="card dash-stat">
+      <span class="dash-stat__value">{{ statistics.locations_count }}</span>
+      <span class="dash-stat__label">Distinct locations</span>
+    </div>
+    <div class="card dash-stat">
+      <span class="dash-stat__value">{{ statistics.families_seen }}</span>
+      <span class="dash-stat__label">Bird families seen</span>
+    </div>
+    <div class="card dash-stat">
+      <span class="dash-stat__value">{{ statistics.identifications_count }}</span>
+      <span class="dash-stat__label">AI matches saved</span>
+    </div>
+    <div class="card dash-stat">
+      <span class="dash-stat__value">{{ statistics.busiest_day or '—' }}</span>
+      <span class="dash-stat__label">Busiest birding day</span>
+    </div>
+  </div>
+
+  <div class="dash-breakdown">
+    <div class="card dash-list-card">
+      <h3 class="dash-card-title"><svg class="icon"><use href="#i-pin"></use></svg> Top locations</h3>
+      {% if statistics.top_locations %}
+        <ul class="dash-rank-list">
+          {% for place in statistics.top_locations %}
+            <li><span>{{ place.location }}</span><span class="badge badge--soft">{{ place.visits }}</span></li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="muted">Log a sighting to see your favorite birding spots.</p>
+      {% endif %}
+    </div>
+    <div class="card dash-list-card">
+      <h3 class="dash-card-title"><svg class="icon"><use href="#i-feather"></use></svg> Most spotted species</h3>
+      {% if stats.top_species %}
+        <ul class="dash-rank-list">
+          {% for item in stats.top_species %}
+            <li><span>{{ item.common_name }}</span><span class="badge badge--soft">{{ item.visit_count }}</span></li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="muted">No species logged yet.</p>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{# ------------------------------------------------------------ Recent sightings #}
+<section class="section" aria-labelledby="dash-recent-heading">
+  <div class="section__head">
+    <h2 id="dash-recent-heading" class="section__title">Recent sightings</h2>
+    <a class="section__link" href="{{ url_for('views.sightings') }}">View all <svg class="icon"><use href="#i-chevron"></use></svg></a>
+  </div>
+  {% if recent_sightings %}
+    <div class="stack">{% for s in recent_sightings %}{{ sighting_card(s) }}{% endfor %}</div>
+  {% else %}
+    <div class="empty-state card">
+      <span class="empty-state__emoji" aria-hidden="true">🔭</span>
+      <h3>No sightings yet</h3>
+      <p>Step outside and log your first bird to start your logbook.</p>
+      <a class="btn btn--primary" href="{{ url_for('views.new_sighting') }}">Log a sighting</a>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

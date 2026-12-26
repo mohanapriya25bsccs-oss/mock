@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% from "_macros.html" import bird_card %}
+{% block title %}Explore Birds{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <p class="eyebrow">Identify &amp; discover</p>
+    <h1>Field Guide</h1>
+  </div>
+  <span class="badge badge--accent">{{ birds|length }} species</span>
+</div>
+
+<div class="discovery-links">
+  <a class="btn btn--secondary btn--compact" href="{{ url_for('views.migration') }}">Seasonal migration</a>
+  <a class="btn btn--secondary btn--compact" href="{{ url_for('views.birding_map') }}">Birding map</a>
+  <a class="btn btn--secondary btn--compact" href="{{ url_for('views.favorites') }}">Favorite birds</a>
+</div>
+
+<div class="notice-banner notice-banner--info">
+  <strong>Sample field-guide records</strong>
+  <span>The built-in bird records below are labeled sample educational entries stored in SQLite. You can also log custom species in your sightings journal.</span>
+</div>
+
+<form class="filter-panel card" method="get" action="{{ url_for('views.guide') }}" id="guide-filters">
+  <div class="search-suggest-wrap">
+    <div class="search-field">
+      <svg class="icon"><use href="#i-search"></use></svg>
+      <input type="search" id="guide-search-input" name="q" value="{{ query }}" placeholder="Search common or scientific name…" aria-label="Search birds" autocomplete="off" aria-autocomplete="list" aria-controls="guide-suggest-list">
+    </div>
+    <ul id="guide-suggest-list" class="suggest-list" role="listbox" hidden></ul>
+  </div>
+
+  <div class="filter-grid-multi">
+    <label class="select-field">
+      <span class="sr-only">Family</span>
+      <select name="family" id="guide-family">
+        <option value="">All families</option>
+        {% for fam in families %}
+          <option value="{{ fam }}" {% if family == fam %}selected{% endif %}>{{ fam }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label class="select-field">
+      <span class="sr-only">Habitat</span>
+      <select name="habitat" id="guide-habitat">
+        <option value="">All habitats</option>
+        {% for hab in habitats %}
+          <option value="{{ hab }}" {% if habitat == hab %}selected{% endif %}>{{ hab }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label class="select-field">
+      <span class="sr-only">Size</span>
+      <select name="size" id="guide-size">
+        <option value="">All sizes</option>
+        {% for val, label in sizes %}
+          <option value="{{ val }}" {% if size == val %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label class="select-field">
+      <span class="sr-only">Region</span>
+      <select name="region" id="guide-region">
+        <option value="">All regions</option>
+        {% for reg in regions %}
+          <option value="{{ reg }}" {% if region == reg %}selected{% endif %}>{{ reg }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label class="select-field">
+      <span class="sr-only">Conservation status</span>
+      <select name="status" id="guide-status">
+        <option value="">All statuses</option>
+        {% for st in statuses %}
+          <option value="{{ st }}" {% if conservation_status == st %}selected{% endif %}>{{ st }}</option>
+        {% endfor %}
+      </select>
+    </label>
+  </div>
+
+  <div class="filter-panel__row">
+    <label class="toggle-chip">
+      <input type="checkbox" name="favorites" value="1" {% if favorites_only %}checked{% endif %}>
+      <svg class="icon"><use href="#i-heart"></use></svg> Favorites only
+    </label>
+    <button class="btn btn--primary btn--compact" type="submit">Apply filters</button>
+  </div>
+  <div class="filter-panel__footer">
+    <span class="muted">{{ birds|length }} matching bird{{ '' if birds|length == 1 else 's' }}</span>
+    <a class="text-link" href="{{ url_for('views.guide') }}">Clear filters</a>
+  </div>
+</form>
+
+{% if birds %}
+  <div class="bird-grid">
+    {% for bird in birds %}
+      {{ bird_card(bird, favorite_ids) }}
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="empty-state card">
+    <span class="empty-state__emoji" aria-hidden="true">🦜</span>
+    <h3>No birds found</h3>
+    <p>Try another common or scientific name, or clear your active filters to see all sample species.</p>
+    <a class="btn btn--secondary" href="{{ url_for('views.guide') }}">Clear filters</a>
+  </div>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/sightings.js') }}" defer></script>
+<script src="{{ url_for('static', filename='js/guide.js') }}" defer></script>
+{% endblock %}

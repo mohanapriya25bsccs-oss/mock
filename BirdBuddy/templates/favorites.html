@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% from "_macros.html" import bird_card %}
+{% block title %}Favorites{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <p class="eyebrow">Your best-loved birds</p>
+    <h1>Favorites</h1>
+  </div>
+  <span class="badge badge--accent">{{ birds|length }} saved</span>
+</div>
+
+{% if birds %}
+  <div class="bird-grid">
+    {% for bird in birds %}{{ bird_card(bird, favorite_ids) }}{% endfor %}
+  </div>
+{% else %}
+  <div class="empty-state card">
+    <span class="empty-state__emoji" aria-hidden="true">💛</span>
+    <h3>No favorites yet</h3>
+    <p>Tap the heart on any bird in the field guide to keep it close at hand.</p>
+    <a class="btn btn--primary" href="{{ url_for('views.guide') }}">Browse field guide</a>
+  </div>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+{% endblock %}

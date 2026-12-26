@@ -1,0 +1,342 @@
+/* BirdBuddy v2 feature styles: AI results, assistant, audio ID, search suggest, migration, and map. */
+
+.sample-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-gold, #c9972c) 18%, transparent);
+  color: color-mix(in srgb, var(--color-gold, #9a7014) 85%, var(--color-text));
+  border: 1px solid color-mix(in srgb, var(--color-gold, #c9972c) 35%, transparent);
+}
+
+.verified-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-accent) 16%, transparent);
+  color: var(--color-accent);
+  border: 1px solid color-mix(in srgb, var(--color-accent) 32%, transparent);
+}
+
+.notice-banner {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.85rem 1rem;
+  border-radius: 14px;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  border: 1px solid color-mix(in srgb, var(--color-gold, #c9972c) 40%, transparent);
+  background: color-mix(in srgb, var(--color-gold, #c9972c) 12%, var(--color-surface));
+}
+.notice-banner--info {
+  border-color: color-mix(in srgb, var(--color-accent) 30%, transparent);
+  background: color-mix(in srgb, var(--color-accent) 8%, var(--color-surface));
+}
+.notice-banner--warn {
+  border-color: color-mix(in srgb, #c85a3f 45%, transparent);
+  background: color-mix(in srgb, #c85a3f 10%, var(--color-surface));
+}
+.notice-banner strong { font-size: 0.92rem; }
+
+/* Identify tabs */
+.identify-tabs {
+  display: inline-flex;
+  gap: 0.35rem;
+  padding: 0.3rem;
+  border-radius: 14px;
+  background: var(--color-surface-2, rgba(47, 111, 94, 0.08));
+  margin-bottom: 1rem;
+}
+.identify-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: 0;
+  background: transparent;
+  color: var(--color-text-muted);
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0.5rem 0.95rem;
+  border-radius: 10px;
+  cursor: pointer;
+  min-height: 40px;
+}
+.identify-tab.is-active {
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* Rich 10-field match card */
+.match-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 0.6rem;
+  margin: 0.75rem 0;
+  padding: 0.75rem;
+  border-radius: 12px;
+  background: var(--color-surface-2, rgba(47, 111, 94, 0.06));
+  font-size: 0.84rem;
+}
+.match-detail-grid dt {
+  font-weight: 700;
+  color: var(--color-text-muted);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.15rem;
+}
+.match-detail-grid dd { margin: 0; line-height: 1.38; }
+.match-facts {
+  font-size: 0.85rem;
+  padding: 0.6rem 0.75rem;
+  border-left: 3px solid var(--color-accent);
+  background: color-mix(in srgb, var(--color-accent) 7%, transparent);
+  border-radius: 0 10px 10px 0;
+  margin: 0.5rem 0 0.75rem;
+}
+.confidence-pill--uncertain {
+  background: color-mix(in srgb, #c85a3f 18%, transparent);
+  color: #a63d24;
+}
+[data-theme="dark"] .confidence-pill--uncertain { color: #f29a82; }
+
+/* Audio ID panel */
+.audio-studio {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 1rem;
+  border-radius: 16px;
+  border: 1px dashed color-mix(in srgb, var(--color-accent) 35%, transparent);
+  background: var(--color-surface-2, rgba(47, 111, 94, 0.05));
+}
+.audio-studio__controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+.audio-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
+}
+.audio-player { width: 100%; max-height: 44px; }
+
+/* AI Bird Information Assistant */
+.assistant-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.assistant-prompts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.assistant-prompts button {
+  border: 1px solid color-mix(in srgb, var(--color-accent) 28%, transparent);
+  background: var(--color-surface);
+  color: var(--color-text);
+  border-radius: 999px;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+.assistant-prompts button:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+.assistant-form {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.assistant-form input {
+  flex: 1 1 200px;
+  min-height: 44px;
+}
+.assistant-answer {
+  padding: 0.9rem 1rem;
+  border-radius: 12px;
+  background: var(--color-surface-2, rgba(47, 111, 94, 0.07));
+  line-height: 1.5;
+  font-size: 0.92rem;
+}
+.assistant-answer__note {
+  margin-top: 0.5rem;
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+}
+
+/* Search suggestions dropdown */
+.search-suggest-wrap { position: relative; }
+.suggest-list {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 40;
+  margin: 0;
+  padding: 0.35rem;
+  list-style: none;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14);
+  max-height: 280px;
+  overflow-y: auto;
+}
+.suggest-list li a {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.45rem 0.6rem;
+  border-radius: 10px;
+  text-decoration: none;
+  color: var(--color-text);
+}
+.suggest-list li a:hover {
+  background: color-mix(in srgb, var(--color-accent) 10%, transparent);
+}
+.suggest-list img {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+.suggest-list small { display: block; color: var(--color-text-muted); font-style: italic; }
+
+/* Expanded filter grid */
+.filter-grid-multi {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 0.55rem;
+}
+.bird-card__desc {
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
+  line-height: 1.4;
+  margin: 0.3rem 0 0.5rem;
+}
+
+/* Sighting card inline actions */
+.sighting-card__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.5rem;
+}
+.sighting-card__delete-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  border: 0;
+  background: transparent;
+  color: var(--color-text-muted);
+  font-size: 0.78rem;
+  padding: 0.28rem 0.5rem;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.sighting-card__delete-btn:hover { color: #b9382c; background: rgba(185, 56, 44, 0.08); }
+
+/* Migration routes */
+.season-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1rem;
+}
+.route-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 1rem;
+}
+.route-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+.route-card__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+.route-card__path {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: 10px;
+  background: var(--color-surface-2, rgba(47, 111, 94, 0.06));
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.route-card__meta {
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+/* Map page */
+.birding-map-box {
+  width: 100%;
+  height: 390px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-2, rgba(47, 111, 94, 0.08));
+  position: relative;
+}
+.birding-map-fallback {
+  padding: 1rem;
+  text-align: center;
+  color: var(--color-text-muted);
+}
+.location-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 0.9rem;
+}
+.location-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.location-card__coords {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.76rem;
+  color: var(--color-text-muted);
+}
+
+/* Secondary discovery nav row */
+.discovery-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+.detail-rich-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.85rem;
+}

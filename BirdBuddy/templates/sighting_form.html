@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit sighting' if sighting else 'Log a sighting' }}{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <a class="back-link" href="{{ url_for('views.sighting_detail', sighting_id=sighting.id) if sighting else url_for('views.sightings') }}">
+      <svg class="icon"><use href="#i-arrow-left"></use></svg> Back
+    </a>
+    <h1>{{ 'Edit sighting' if sighting else 'Log a sighting' }}</h1>
+  </div>
+</div>
+
+<form class="card form-card" method="post" enctype="multipart/form-data" id="sighting-form">
+  {% if csrf_enabled %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endif %}
+  {% if errors.get('photo') %}<p class="form-alert" role="alert">{{ errors.photo }}</p>{% endif %}
+
+  <label class="field">
+    <span>Species from guide</span>
+    <select name="bird_id" id="bird-select">
+      <option value="">Other / not in guide</option>
+      {% for bird in birds %}
+        <option value="{{ bird.id }}" {% if form.bird_id|string == bird.id|string %}selected{% endif %}>{{ bird.icon }} {{ bird.common_name }}</option>
+      {% endfor %}
+    </select>
+    {% if errors.get('bird_id') %}<small class="field__error">{{ errors.bird_id }}</small>{% endif %}
+  </label>
+
+  <label class="field">
+    <span>Bird name <em>*</em></span>
+    <input type="text" name="common_name" id="common-name" value="{{ form.common_name or '' }}" maxlength="120" required placeholder="e.g. American Robin" autocomplete="off">
+    {% if errors.get('common_name') %}<small class="field__error">{{ errors.common_name }}</small>{% endif %}
+  </label>
+
+  <div class="field-row">
+    <label class="field">
+      <span>Date &amp; time <em>*</em></span>
+      <input type="datetime-local" name="observed_at" value="{{ form.observed_at or '' }}" required>
+      {% if errors.get('observed_at') %}<small class="field__error">{{ errors.observed_at }}</small>{% endif %}
+    </label>
+    <label class="field">
+      <span>How many?</span>
+      <input type="number" name="count" min="1" max="999" value="{{ form.count or 1 }}" inputmode="numeric" required>
+      {% if errors.get('count') %}<small class="field__error">{{ errors.count }}</small>{% endif %}
+    </label>
+  </div>
+
+  <label class="field">
+    <span>Location</span>
+    <input type="text" name="location" value="{{ form.location or '' }}" maxlength="120" placeholder="Backyard feeder, park, trail…" list="form-locations" autocomplete="off">
+    <datalist id="form-locations">
+      {% for loc in locations %}<option value="{{ loc }}"></option>{% endfor %}
+    </datalist>
+    {% if errors.get('location') %}<small class="field__error">{{ errors.location }}</small>{% endif %}
+  </label>
+
+  <label class="field">
+    <span>Weather</span>
+    <select name="weather">
+      {% for option in weather_options %}
+        <option value="{{ option }}" {% if (form.weather or '') == option %}selected{% endif %}>{{ option or 'Not noted' }}</option>
+      {% endfor %}
+    </select>
+  </label>
+
+  <label class="field">
+    <span>Notes</span>
+    <textarea name="notes" rows="4" maxlength="2000" id="notes-input" placeholder="Behavior, calls, flock size, what it was eating…">{{ form.notes or '' }}</textarea>
+    <small class="field__hint"><span id="notes-count">{{ (form.notes or '')|length }}</span> / 2000</small>
+  </label>
+
+  <div class="field">
+    <span>Photo (optional, max 5 MB)</span>
+    {% if sighting and sighting.photo_filename %}
+      <input type="hidden" name="existing_photo" value="{{ sighting.photo_filename }}">
+      <img class="form-photo-preview" id="photo-preview" src="{{ url_for('static', filename='uploads/' ~ sighting.photo_filename) }}" alt="Current sighting photo">
+    {% else %}
+      <img class="form-photo-preview" id="photo-preview" alt="Photo preview" hidden>
+    {% endif %}
+    <label class="file-picker" for="photo-input">
+      <svg class="icon"><use href="#i-camera"></use></svg>
+      <span id="photo-label">Choose a photo</span>
+      <input type="file" name="photo" id="photo-input" accept="image/png,image/jpeg,image/webp,image/gif">
+    </label>
+  </div>
+
+  <div class="form-card__actions">
+    <button class="btn btn--primary btn--block" type="submit">
+      <svg class="icon"><use href="#i-check"></use></svg> {{ 'Save changes' if sighting else 'Save sighting' }}
+    </button>
+    <a class="btn btn--ghost btn--block" href="{{ url_for('views.sighting_detail', sighting_id=sighting.id) if sighting else url_for('views.sightings') }}">Cancel</a>
+  </div>
+</form>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/form.js') }}" defer></script>
+{% endblock %}

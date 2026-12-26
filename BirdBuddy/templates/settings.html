@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block title %}Settings{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <p class="eyebrow">Make it yours</p>
+    <h1>Settings</h1>
+  </div>
+</div>
+
+<form class="card form-card" method="post" action="{{ url_for('views.settings') }}">
+  {% if csrf_enabled %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endif %}
+  <input type="hidden" name="action" value="save">
+  <h2 class="card-section-title">Profile &amp; appearance</h2>
+
+  <label class="field">
+    <span>Display name</span>
+    <input type="text" name="profile_name" value="{{ settings.profile_name }}" maxlength="60" placeholder="Bird Watcher">
+  </label>
+
+  <label class="field">
+    <span>Color theme</span>
+    <select name="theme" id="theme-select">
+      <option value="system" {% if settings.theme == 'system' %}selected{% endif %}>Match device (system)</option>
+      <option value="light" {% if settings.theme == 'light' %}selected{% endif %}>Light</option>
+      <option value="dark" {% if settings.theme == 'dark' %}selected{% endif %}>Dark</option>
+    </select>
+  </label>
+
+  <label class="field">
+    <span>Measurement units</span>
+    <select name="units">
+      <option value="metric" {% if settings.units == 'metric' %}selected{% endif %}>Metric (cm)</option>
+      <option value="imperial" {% if settings.units == 'imperial' %}selected{% endif %}>Imperial (in)</option>
+    </select>
+  </label>
+
+  <button class="btn btn--primary btn--block" type="submit">Save settings</button>
+</form>
+
+<section class="section" aria-labelledby="data-heading">
+  <h2 id="data-heading" class="section__title">Your data</h2>
+  <div class="card settings-group">
+    <div class="settings-row">
+      <div>
+        <strong>Export as JSON</strong>
+        <p class="muted">Full backup including birds, sightings, and favorites.</p>
+      </div>
+      <a class="btn btn--secondary btn--compact" href="{{ url_for('views.export_json') }}">
+        <svg class="icon"><use href="#i-download"></use></svg> JSON
+      </a>
+    </div>
+    <div class="settings-row">
+      <div>
+        <strong>Export as CSV</strong>
+        <p class="muted">Spreadsheet-friendly sightings log.</p>
+      </div>
+      <a class="btn btn--secondary btn--compact" href="{{ url_for('views.export_csv') }}">
+        <svg class="icon"><use href="#i-download"></use></svg> CSV
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="install-heading" id="install-card">
+  <h2 id="install-heading" class="section__title">Install the app</h2>
+  <div class="card settings-group">
+    <div class="settings-row">
+      <div>
+        <strong>Add BirdBuddy to your Home screen</strong>
+        <p class="muted" id="install-help">On Android Chrome, tap the menu ⋮ and choose “Install app” or “Add to Home screen”.</p>
+      </div>
+      <button class="btn btn--primary btn--compact" id="install-action" type="button" hidden>
+        <svg class="icon"><use href="#i-download"></use></svg> Install
+      </button>
+    </div>
+    <p class="muted" id="install-status" hidden>BirdBuddy is installed. Launch it from your Home screen.</p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="about-app-heading">
+  <h2 id="about-app-heading" class="section__title">About</h2>
+  <div class="card settings-group">
+    <p><strong>{{ app_name }}</strong> v{{ app_version }} — a mobile-first backyard bird logbook and field guide.</p>
+    <p class="muted">Built with HTML, CSS, vanilla JavaScript, Python Flask, and SQLite. Add it to your phone's home screen for an app-like experience.</p>
+    <div><a class="btn btn--secondary btn--compact" href="{{ url_for('views.splash') }}">Replay splash screen</a></div>
+    <form method="post" action="{{ url_for('views.settings') }}" data-confirm="Restore demo data? Your own sightings and favorites will be permanently replaced.">
+      {% if csrf_enabled %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endif %}
+      <input type="hidden" name="action" value="reset">
+      <button class="btn btn--danger btn--compact" type="submit">Restore demo data</button>
+    </form>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+{% endblock %}
