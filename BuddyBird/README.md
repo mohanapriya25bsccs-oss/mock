@@ -2,7 +2,7 @@
 
 A **mobile-first backyard bird logbook, field guide, and AI-ready identification PWA** built with HTML5, CSS3, vanilla JavaScript, Python Flask, and SQLite. No Flutter, no React, and no build step required.
 
-BirdBuddy lives in `BirdBuddy/` at the workspace root. Pre-existing workspace folders (`BuddyBird/`) are preserved untouched.
+BirdBuddy lives in `BuddyBird/` at the workspace root.
 
 ---
 
@@ -56,7 +56,7 @@ BirdBuddy lives in `BirdBuddy/` at the workspace root. Pre-existing workspace fo
 ## Folder Structure
 
 ```text
-BirdBuddy/
+BuddyBird/
 ├── app.py                     # Flask app factory, security headers, error handlers, PWA routes
 ├── run.py                     # Dev server entrypoint
 ├── config.py                  # Environment config (.env support), upload limits, AI/BirdNET settings
@@ -94,7 +94,7 @@ BirdBuddy/
 ## Installation & Execution
 
 ```powershell
-cd BirdBuddy
+cd BuddyBird
 python -m pip install -r requirements.txt
 Copy-Item .env.example .env   # optional: add secret key, Gemini/OpenAI key, or BirdNET URL
 python run.py
